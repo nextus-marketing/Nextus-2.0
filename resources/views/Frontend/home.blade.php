@@ -22,10 +22,11 @@
 
     .hero-royal .row {
         align-items: center !important;
+        
     }
 
     .hero-content-royal {
-        margin-bottom: 30px;
+        margin-bottom: 130px;
     }
 
     .hero-info-list-royal {

@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+        'admin_email' => env('MAIL_FROM_ADDRESS', 'hr@nextusglobalservices.com'),
+        'admin_name' => env('MAIL_FROM_NAME', 'Nextus Global Services'),
+    ],
+
 ];

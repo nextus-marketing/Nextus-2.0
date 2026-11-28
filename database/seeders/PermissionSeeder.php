@@ -121,6 +121,23 @@ class PermissionSeeder extends Seeder
                 ],
             ]
         ],
+        'CareerEnquiry' => [
+            'controller' => 'Admin\CareerEnquiryController',
+            'permissions' => [
+                'career-enquiry-view' => [
+                    'index',
+                    'data',
+                    'list',
+                    'show',
+                ],
+                'career-enquiry-store' => [
+
+                ],
+                'career-enquiry-update' => [
+
+                ],
+            ]
+        ],
         'Slider' => [
             'controller' => 'Admin\SliderController',
             'permissions' => [
@@ -328,6 +345,11 @@ class PermissionSeeder extends Seeder
             'enquiry-view',
             'enquiry-store',
             'enquiry-update',
+
+            #CareerEnquiry
+            'career-enquiry-view',
+            'career-enquiry-store',
+            'career-enquiry-update',
 
             #Slider
             'slider-view',

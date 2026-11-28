@@ -92,24 +92,44 @@
 
                         <!-- Career Form Start -->
                         <div class="contact-us-form">
-                            <form id="contactForm" action="#" method="POST" data-toggle="validator" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
+                            @if(session('success'))
+                            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                                <strong>Success!</strong> {{ session('success') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            @endif
+
+                            @if($errors->any())
+                            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                                <ul class="mb-0">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            @endif
+
+                            <div id="careerFormAlert" class="d-none"></div>
+
+                            <form id="careerForm" action="{{ route('careers.submit') }}" method="POST" enctype="multipart/form-data" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-6 mb-4">
                                         <label for="name">Full Name:</label>
-                                        <input type="text" name="name" class="form-control" id="name" placeholder="Enter Your Name *" required>
+                                        <input type="text" name="name" class="form-control" id="name" placeholder="Enter Your Name *" required value="{{ old('name') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
                                         <label for="phone">Phone Number:</label>
-                                        <input type="tel" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required>
+                                        <input type="tel" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required value="{{ old('phone') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
                                         <label for="email">Email Address:</label>
-                                        <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email Address *" required>
+                                        <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email Address *" required value="{{ old('email') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
@@ -117,34 +137,41 @@
                                         <label for="department">Department:</label>
                                         <select name="department" class="form-control form-select" id="department" required>
                                             <option value="" selected disabled>Select Department *</option>
-                                            <option value="Customer Support/Service">Customer Support/Service</option>
-                                            <option value="Operations">Operations</option>
-                                            <option value="Human Resources (HR)">Human Resources (HR)</option>
-                                            <option value="Digital Marketing">Digital Marketing</option>
-                                            <option value="IT/Technology">IT/Technology</option>
-                                            <option value="Finance & Accounting">Finance &amp; Accounting</option>
-                                            <option value="Legal & Compliance">Legal &amp; Compliance</option>
-                                            <option value="Admin & Support">Admin &amp; Support</option>
-                                            <option value="Business Strategy & Development">Business Strategy &amp; Development</option>
+                                            <option value="Customer Support/Service" {{ old('department') == 'Customer Support/Service' ? 'selected' : '' }}>Customer Support/Service</option>
+                                            <option value="Operations" {{ old('department') == 'Operations' ? 'selected' : '' }}>Operations</option>
+                                            <option value="Human Resources (HR)" {{ old('department') == 'Human Resources (HR)' ? 'selected' : '' }}>Human Resources (HR)</option>
+                                            <option value="Digital Marketing" {{ old('department') == 'Digital Marketing' ? 'selected' : '' }}>Digital Marketing</option>
+                                            <option value="IT/Technology" {{ old('department') == 'IT/Technology' ? 'selected' : '' }}>IT/Technology</option>
+                                            <option value="Finance & Accounting" {{ old('department') == 'Finance & Accounting' ? 'selected' : '' }}>Finance &amp; Accounting</option>
+                                            <option value="Legal & Compliance" {{ old('department') == 'Legal & Compliance' ? 'selected' : '' }}>Legal &amp; Compliance</option>
+                                            <option value="Admin & Support" {{ old('department') == 'Admin & Support' ? 'selected' : '' }}>Admin &amp; Support</option>
+                                            <option value="Business Strategy & Development" {{ old('department') == 'Business Strategy & Development' ? 'selected' : '' }}>Business Strategy &amp; Development</option>
                                         </select>
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-4">
                                         <label for="location">Location:</label>
-                                        <input type="text" name="location" class="form-control" id="location" placeholder="Your Current / Preferred Location *" required>
+                                        <input type="text" name="location" class="form-control" id="location" placeholder="Your Current / Preferred Location *" required value="{{ old('location') }}">
+                                        <div class="help-block with-errors"></div>
+                                    </div>
+
+                                    <div class="form-group col-md-12 mb-4">
+                                        <label for="resume">Upload Resume / CV (PDF, DOC, DOCX - Max 10MB) *:</label>
+                                        <input type="file" name="resume" class="form-control" id="resume" accept=".pdf,.doc,.docx" required>
+                                        <small class="text-muted">Accepted formats: .pdf, .doc, .docx (Max file size: 10MB)</small>
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-5">
                                         <label for="message">Message:</label>
-                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Tell us a little about yourself and your experience..."></textarea>
+                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Tell us a little about yourself and your experience...">{{ old('message') }}</textarea>
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <button type="submit" class="btn-default">Submit Application</button>
-                                        <div id="msgSubmit" class="h3 d-none"></div>
+                                        <button type="submit" id="careerSubmitBtn" class="btn-default">Submit Application</button>
+                                        <div id="msgSubmit" class="h4 mt-3 d-none"></div>
                                     </div>
                                 </div>
                             </form>
@@ -187,4 +214,82 @@
         </div>
     </div>
     <!-- Google Map End -->
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var form = document.getElementById('careerForm');
+        var btn = document.getElementById('careerSubmitBtn');
+        var alertBox = document.getElementById('careerFormAlert');
+        var msgSubmit = document.getElementById('msgSubmit');
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                btn.disabled = true;
+                var originalBtnText = btn.innerHTML;
+                btn.innerHTML = 'Submitting Application... <i class="fa fa-spinner fa-spin"></i>';
+                if (alertBox) {
+                    alertBox.className = 'd-none';
+                    alertBox.innerHTML = '';
+                }
+
+                var formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                })
+                .then(function(res) {
+                    return res.json().then(function(data) {
+                        return { ok: res.ok, status: res.status, data: data };
+                    });
+                })
+                .then(function(result) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+
+                    if (result.ok && result.data.status === 'success') {
+                        if (result.data.redirect_url) {
+                            window.location.href = result.data.redirect_url;
+                            return;
+                        }
+                        form.reset();
+                        if (alertBox) {
+                            alertBox.className = 'alert alert-success alert-dismissible fade show mb-4';
+                            alertBox.innerHTML = '<strong>Success!</strong> ' + result.data.message + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        if (msgSubmit) {
+                            msgSubmit.className = 'h4 text-success mt-3';
+                            msgSubmit.innerText = result.data.message;
+                        }
+                    } else {
+                        var errMsg = (result.data && result.data.message) ? result.data.message : 'Something went wrong. Please try again.';
+                        if (alertBox) {
+                            alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
+                            alertBox.innerHTML = '<strong>Error!</strong> ' + errMsg + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        if (msgSubmit) {
+                            msgSubmit.className = 'h4 text-danger mt-3';
+                            msgSubmit.innerText = errMsg;
+                        }
+                    }
+                })
+                .catch(function(err) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+                    if (alertBox) {
+                        alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
+                        alertBox.innerHTML = '<strong>Error!</strong> Submission failed. Please try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                    }
+                });
+            });
+        }
+    });
+    </script>
 @endsection

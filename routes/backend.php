@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\CareerEnquiryController;
 use App\Http\Controllers\RazorpayPaymentController;
 use App\Http\Controllers\Admin\ItemcategoryController;
 use App\Http\Controllers\Auth\LoginController;
@@ -71,10 +72,15 @@ Route::middleware(['auth', 'admin', 'preventBackHistory'])->group(function () {
         // Laravel V3 updated routes ::
         // ---------------------------------------------------------------
 
-        //Enquiries
+        //Enquiries (Contact Enquiry)
         Route::resource('enquiries', EnquiryController::class);
         Route::post('enquiries/data', [EnquiryController::class, 'data'])->name('enquiries.data');
         Route::post('enquiries/list', [EnquiryController::class, 'list'])->name('enquiries.list');
+
+        // Career Enquiries
+        Route::resource('career-enquiries', CareerEnquiryController::class);
+        Route::post('career-enquiries/data', [CareerEnquiryController::class, 'data'])->name('career-enquiries.data');
+        Route::post('career-enquiries/list', [CareerEnquiryController::class, 'list'])->name('career-enquiries.list');
 
         // Slider
         Route::resource('sliders', SliderController::class);
@@ -122,9 +128,9 @@ Route::middleware(['auth', 'admin', 'preventBackHistory'])->group(function () {
         Route::post('orders/list', [OrderController::class, 'list'])->name('orders.list');
 
         // Activity Logs
-        Route::resource('activities', ActivityController::class);
-        Route::post('activities/data', [ActivityController::class, 'data'])->name('activities.data');
-        Route::post('activities/list', [ActivityController::class, 'list'])->name('activities.list');
+        // Route::resource('activities', ActivityController::class);
+        // Route::post('activities/data', [ActivityController::class, 'data'])->name('activities.data');
+        // Route::post('activities/list', [ActivityController::class, 'list'])->name('activities.list');
 
 
         //End of File

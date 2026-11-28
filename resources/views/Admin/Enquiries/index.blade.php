@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title') Enquiries @endsection
+@section('title') Contact Enquiry @endsection
 @section('content')
 <section>
     <div class="row">
@@ -8,7 +8,7 @@
                 <div class="card-header px-4 py-3 border-bottom">
                     <div class="row">
                         <div class="col-6 d-flex justify-content-start">
-                            <h5 class="card-title fw-semibold mb-0 lh-sm">Enquiry</h5>
+                            <h5 class="card-title fw-semibold mb-0 lh-sm">Contact Enquiry</h5>
                         </div>
                     </div>
                 </div>

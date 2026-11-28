@@ -92,42 +92,63 @@
 
                         <!-- Contact Form Start -->
                         <div class="contact-us-form">
+                            @if(session('success'))
+                            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                                <strong>Success!</strong> {{ session('success') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            @endif
+
+                            @if($errors->any())
+                            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                                <ul class="mb-0">
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                            @endif
+
+                            <div id="contactFormAlert" class="d-none"></div>
+
                             <!-- Contact Form Start -->
-                            <form id="contactForm" action="#" method="POST" data-toggle="validator" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
+                            <form id="contactForm" action="{{ route('contact.submit') }}" method="POST" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
+                                @csrf
                                 <div class="row">
                                     <div class="form-group col-md-6 mb-4">
                                         <label>First Name:</label>
-                                        <input type="text" name="fname" class="form-control" id="fname" placeholder="First Name *" required>
+                                        <input type="text" name="fname" class="form-control" id="fname" placeholder="First Name *" required value="{{ old('fname') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
                                         <label>Last Name:</label>
-                                        <input type="text" name="lname" class="form-control" id="lname" placeholder="Last Name *" required>
+                                        <input type="text" name="lname" class="form-control" id="lname" placeholder="Last Name *" required value="{{ old('lname') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
                                         <label>Email Address:</label>
-                                        <input type="email" name ="email" class="form-control" id="email" placeholder="Enter Email Address *" required>
+                                        <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email Address *" required value="{{ old('email') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
                                         <label>Phone Number:</label>
-                                        <input type="text" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required>
+                                        <input type="text" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required value="{{ old('phone') }}">
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-5">
                                         <label>Message:</label>
-                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Any Additional Message..."></textarea>
+                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Any Additional Message...">{{ old('message') }}</textarea>
                                         <div class="help-block with-errors"></div>
                                     </div>
 
                                     <div class="col-md-12">
-                                        <button type="submit" class="btn-default">submit Message</button>
-                                        <div id="msgSubmit" class="h3 d-none"></div>
+                                        <button type="submit" id="contactSubmitBtn" class="btn-default">Submit Message</button>
+                                        <div id="msgSubmit" class="h4 mt-3 d-none"></div>
                                     </div>
                                 </div>
                             </form>
@@ -171,4 +192,82 @@
         </div>
     </div>
     <!-- Google Map End -->
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var form = document.getElementById('contactForm');
+        var btn = document.getElementById('contactSubmitBtn');
+        var alertBox = document.getElementById('contactFormAlert');
+        var msgSubmit = document.getElementById('msgSubmit');
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                btn.disabled = true;
+                var originalBtnText = btn.innerHTML;
+                btn.innerHTML = 'Sending... <i class="fa fa-spinner fa-spin"></i>';
+                if (alertBox) {
+                    alertBox.className = 'd-none';
+                    alertBox.innerHTML = '';
+                }
+
+                var formData = new FormData(form);
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                })
+                .then(function(res) {
+                    return res.json().then(function(data) {
+                        return { ok: res.ok, status: res.status, data: data };
+                    });
+                })
+                .then(function(result) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+
+                    if (result.ok && result.data.status === 'success') {
+                        if (result.data.redirect_url) {
+                            window.location.href = result.data.redirect_url;
+                            return;
+                        }
+                        form.reset();
+                        if (alertBox) {
+                            alertBox.className = 'alert alert-success alert-dismissible fade show mb-4';
+                            alertBox.innerHTML = '<strong>Success!</strong> ' + result.data.message + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        if (msgSubmit) {
+                            msgSubmit.className = 'h4 text-success mt-3';
+                            msgSubmit.innerText = result.data.message;
+                        }
+                    } else {
+                        var errMsg = (result.data && result.data.message) ? result.data.message : 'Something went wrong. Please try again.';
+                        if (alertBox) {
+                            alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
+                            alertBox.innerHTML = '<strong>Error!</strong> ' + errMsg + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        if (msgSubmit) {
+                            msgSubmit.className = 'h4 text-danger mt-3';
+                            msgSubmit.innerText = errMsg;
+                        }
+                    }
+                })
+                .catch(function(err) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalBtnText;
+                    if (alertBox) {
+                        alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
+                        alertBox.innerHTML = '<strong>Error!</strong> Submission failed. Please try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                    }
+                });
+            });
+        }
+    });
+    </script>
 @endsection

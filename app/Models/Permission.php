@@ -30,7 +30,7 @@ class Permission extends Model implements PermissionContract
         $this->guarded[] = $this->primaryKey;
     }
 
-    protected $fillable=['permissiongroup_id','name','methods'];
+    protected $fillable=['permissiongroup_id','name','methods','guard_name'];
 
     protected $casts = [
         'methods' => 'array',

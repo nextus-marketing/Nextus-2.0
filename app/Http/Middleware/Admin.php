@@ -22,6 +22,10 @@ class Admin
             \Auth::logout();
             return \Redirect::back()->withErrors(['You are not allowed to view this page. Please contact with admin.']);
         }
+        if(\Auth::user()->hasRole('SuperAdmin')){
+            return $next($request);
+        }
+
         $allow_user = false;
         $currentAction = \Route::currentRouteAction();
         list($controller, $method) = explode('@', $currentAction);
@@ -30,7 +34,7 @@ class Admin
         $permissions = \Auth::user()->getAllPermissions()->pluck('id');
         $permissions = \App\Models\Permission::whereIn('id',$permissions)->get();
         foreach($permissions as $permission){
-            if($permission->permissiongroup->controller == $controller){
+            if($permission->permissiongroup && ($permission->permissiongroup->controller == $controller || ($controller == 'Admin\CareerEnquiryController' && $permission->permissiongroup->controller == 'Admin\EnquiryController'))){
                 foreach($permission->methods as $permission_method){
                     if($permission_method == $method){
                         $allow_user = true;
