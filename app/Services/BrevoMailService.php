@@ -4,146 +4,128 @@ namespace App\Services;
 
 use App\Models\Enquiry;
 use App\Models\CareerEnquiry;
-use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
 
 class BrevoMailService
 {
-    protected string $apiKey;
     protected string $adminEmail;
     protected string $adminName;
-    protected string $apiUrl = 'https://api.brevo.com/v3/smtp/email';
 
     public function __construct()
     {
-        $this->apiKey = (string) (config('services.brevo.key') ?? env('BREVO_API_KEY', ''));
-        $this->adminEmail = (string) (config('services.brevo.admin_email') ?? 'hr@nextusglobalservices.com');
-        $this->adminName = (string) (config('services.brevo.admin_name') ?? 'Nextus Global Services');
+        $this->adminEmail = (string) (config('services.brevo.admin_email') ?? env('MAIL_FROM_ADDRESS', 'hr@nextusglobalservices.com'));
+        $this->adminName  = (string) (config('services.brevo.admin_name')  ?? env('MAIL_FROM_NAME',    'Nextus Global Services'));
     }
 
     /**
-     * Send email via Brevo REST API v3
+     * Send a raw HTML email via Laravel's SMTP mailer (Brevo SMTP).
+     * Works on local AND GoDaddy live hosting — no IP restriction.
      */
-    public function sendEmail(array $to, string $subject, string $htmlContent, ?array $replyTo = null, array $attachments = []): bool
+    public function sendEmail(string $toEmail, string $toName, string $subject, string $htmlContent, ?string $replyToEmail = null, ?string $replyToName = null, array $attachPaths = []): bool
     {
-        if (empty($this->apiKey)) {
-            Log::warning('Brevo API key is not configured.');
-            return false;
-        }
-
-        $payload = [
-            'sender' => [
-                'name' => $this->adminName,
-                'email' => $this->adminEmail,
-            ],
-            'to' => $to,
-            'subject' => $subject,
-            'htmlContent' => $htmlContent,
-        ];
-
-        if ($replyTo && !empty($replyTo['email'])) {
-            $payload['replyTo'] = [
-                'email' => $replyTo['email'],
-                'name' => $replyTo['name'] ?? $replyTo['email'],
-            ];
-        }
-
-        if (!empty($attachments)) {
-            $payload['attachment'] = $attachments;
-        }
-
         try {
-            $response = Http::withHeaders([
-                'api-key' => $this->apiKey,
-                'Content-Type' => 'application/json',
-                'Accept' => 'application/json',
-            ])->timeout(15)->post($this->apiUrl, $payload);
+            $fromEmail = $this->adminEmail ?: 'hr@nextusglobalservices.com';
+            $fromName  = $this->adminName  ?: 'Nextus Global Services';
 
-            if ($response->successful()) {
-                Log::info('Brevo email sent successfully to: ' . json_encode($to) . ' [Subject: ' . $subject . ']');
-                return true;
-            }
+            Mail::send([], [], function ($message) use ($fromEmail, $fromName, $toEmail, $toName, $subject, $htmlContent, $replyToEmail, $replyToName, $attachPaths) {
+                $message->from($fromEmail, $fromName)
+                        ->to($toEmail, $toName)
+                        ->subject($subject)
+                        ->html($htmlContent);
 
-            Log::error('Brevo API returned error status ' . $response->status() . ': ' . $response->body());
-            return false;
+                if ($replyToEmail) {
+                    $message->replyTo($replyToEmail, $replyToName ?? $replyToEmail);
+                }
+
+                foreach ($attachPaths as $path) {
+                    if (file_exists($path)) {
+                        $message->attach($path);
+                    }
+                }
+            });
+
+            Log::info("Mail sent successfully to: {$toEmail} [Subject: {$subject}]");
+            return true;
+
         } catch (\Throwable $e) {
-            Log::error('Brevo email sending failed: ' . $e->getMessage());
+            Log::error("Mail sending failed to {$toEmail}: " . $e->getMessage());
             return false;
         }
     }
 
     /**
-     * Send contact enquiry emails (Admin notification + User Thank-you)
+     * Send contact enquiry emails:
+     *   1. Admin notification → hr@nextusglobalservices.com
+     *   2. User thank-you → submitter's email
      */
     public function sendContactEnquiry(Enquiry $enquiry): void
     {
-        $fullName = trim($enquiry->first_name . ' ' . $enquiry->last_name);
+        $fullName       = trim($enquiry->first_name . ' ' . $enquiry->last_name);
         $submissionTime = toIndianDateTime($enquiry->created_at ?? now());
 
-        // 1. Send details to Admin (hr@nextusglobalservices.com)
-        $adminSubject = "New Contact Enquiry from {$fullName} - Nextus Global Services";
-        $adminHtml = $this->buildContactAdminEmailHtml($enquiry, $fullName, $submissionTime);
+        // 1. Admin notification
         $this->sendEmail(
-            [['email' => $this->adminEmail, 'name' => 'Nextus HR Team']],
-            $adminSubject,
-            $adminHtml,
-            ['email' => $enquiry->email, 'name' => $fullName]
+            $this->adminEmail,
+            'Nextus HR Team',
+            "New Contact Enquiry from {$fullName} - Nextus Global Services",
+            $this->buildContactAdminEmailHtml($enquiry, $fullName, $submissionTime),
+            $enquiry->email,
+            $fullName
         );
 
-        // 2. Send Thank-you auto-reply to User
+        // 2. User thank-you
         if (!empty($enquiry->email)) {
-            $userSubject = "Thank You for Contacting Nextus Global Services";
-            $userHtml = $this->buildContactUserThankYouHtml($enquiry, $fullName);
             $this->sendEmail(
-                [['email' => $enquiry->email, 'name' => $fullName]],
-                $userSubject,
-                $userHtml
+                $enquiry->email,
+                $fullName,
+                'Thank You for Contacting Nextus Global Services',
+                $this->buildContactUserThankYouHtml($enquiry, $fullName)
             );
         }
     }
 
     /**
-     * Send career application emails (Admin notification + Candidate Thank-you)
+     * Send career application emails:
+     *   1. Admin notification → hr@nextusglobalservices.com (with resume attached)
+     *   2. Candidate thank-you → applicant's email
      */
     public function sendCareerApplication(CareerEnquiry $career): void
     {
         $submissionTime = toIndianDateTime($career->created_at ?? now());
 
-        $attachments = [];
+        // Build attach path list for resume
+        $attachPaths = [];
         if (!empty($career->resume)) {
             $resumePath = public_path('uploads/resumes/' . $career->resume);
             if (file_exists($resumePath)) {
-                $attachments[] = [
-                    'content' => base64_encode(file_get_contents($resumePath)),
-                    'name' => basename($career->resume),
-                ];
+                $attachPaths[] = $resumePath;
             }
         }
 
-        // 1. Send details to Admin (hr@nextusglobalservices.com)
-        $adminSubject = "New Career Application: [{$career->department}] - {$career->name}";
-        $adminHtml = $this->buildCareerAdminEmailHtml($career, $submissionTime);
+        // 1. Admin notification (with resume attached)
         $this->sendEmail(
-            [['email' => $this->adminEmail, 'name' => 'Nextus HR Team']],
-            $adminSubject,
-            $adminHtml,
-            ['email' => $career->email, 'name' => $career->name],
-            $attachments
+            $this->adminEmail,
+            'Nextus HR Team',
+            "New Career Application: [{$career->department}] - {$career->name}",
+            $this->buildCareerAdminEmailHtml($career, $submissionTime),
+            $career->email,
+            $career->name,
+            $attachPaths
         );
 
-        // 2. Send Thank-you auto-reply to Candidate
+        // 2. Candidate thank-you
         if (!empty($career->email)) {
-            $userSubject = "Thank You for Your Application - Nextus Global Services";
-            $userHtml = $this->buildCareerUserThankYouHtml($career);
             $this->sendEmail(
-                [['email' => $career->email, 'name' => $career->name]],
-                $userSubject,
-                $userHtml
+                $career->email,
+                $career->name,
+                'Thank You for Your Application - Nextus Global Services',
+                $this->buildCareerUserThankYouHtml($career)
             );
         }
     }
 
-    /* ---------------- Email Templates ---------------- */
+    /* ─────────────────────── Email Templates ─────────────────────── */
 
     protected function buildContactAdminEmailHtml(Enquiry $enquiry, string $fullName, string $submissionTime): string
     {
@@ -177,24 +159,12 @@ class BrevoMailService
   </div>
   <div class="email-body">
     <p style="font-size: 15px; margin-top: 0;">You have received a new lead from the <strong>Contact Us</strong> form on your website.</p>
-    
+
     <table class="info-table">
-      <tr>
-        <th>Full Name</th>
-        <td>{$fullName}</td>
-      </tr>
-      <tr>
-        <th>Email Address</th>
-        <td><a href="mailto:{$enquiry->email}" style="color: #0d3b66; text-decoration: none;">{$enquiry->email}</a></td>
-      </tr>
-      <tr>
-        <th>Phone Number</th>
-        <td><a href="tel:{$enquiry->mobile}" style="color: #0d3b66; text-decoration: none;">{$enquiry->mobile}</a></td>
-      </tr>
-      <tr>
-        <th>Received At</th>
-        <td>{$submissionTime}</td>
-      </tr>
+      <tr><th>Full Name</th><td>{$fullName}</td></tr>
+      <tr><th>Email Address</th><td><a href="mailto:{$enquiry->email}" style="color: #0d3b66; text-decoration: none;">{$enquiry->email}</a></td></tr>
+      <tr><th>Phone Number</th><td><a href="tel:{$enquiry->mobile}" style="color: #0d3b66; text-decoration: none;">{$enquiry->mobile}</a></td></tr>
+      <tr><th>Received At</th><td>{$submissionTime}</td></tr>
     </table>
 
     <div style="margin-top: 25px;">
@@ -242,9 +212,9 @@ HTML;
   <div class="email-body">
     <p>Dear <strong>{$fullName}</strong>,</p>
     <p>Thank you for reaching out to <strong>Nextus Global Services</strong>. We have successfully received your inquiry!</p>
-    
+
     <div class="highlight-card">
-      <p style="margin: 0; color: #0f766e; font-weight: 600;">✓ Your message has been routed to our team.</p>
+      <p style="margin: 0; color: #0f766e; font-weight: 600;">&#10003; Your message has been routed to our team.</p>
       <p style="margin: 6px 0 0; font-size: 14px; color: #115e59;">One of our business specialists is reviewing your message and will get back to you within 24 business hours.</p>
     </div>
 
@@ -271,8 +241,9 @@ HTML;
         $messageFormatted = nl2br(htmlspecialchars($career->message ?? 'No details provided'));
         $resumeDisplay = '<span style="color:#888;">No resume uploaded</span>';
         if (!empty($career->resume)) {
-            $resumeUrl = asset('uploads/resumes/' . $career->resume);
-            $resumeDisplay = '<a href="' . $resumeUrl . '" style="background:#1e3a8a;color:#ffffff!important;padding:6px 14px;border-radius:4px;text-decoration:none;font-weight:600;font-size:13px;display:inline-block;" target="_blank">📄 View / Download Resume</a><br><small style="color:#666;margin-top:4px;display:block;">File: ' . htmlspecialchars($career->resume) . ' (Also attached)</small>';
+            $resumeUrl     = url('uploads/resumes/' . $career->resume);
+            $resumeDisplay = '<a href="' . $resumeUrl . '" style="background:#1e3a8a;color:#ffffff!important;padding:6px 14px;border-radius:4px;text-decoration:none;font-weight:600;font-size:13px;display:inline-block;" target="_blank">&#128196; View / Download Resume</a>'
+                           . '<br><small style="color:#666;margin-top:4px;display:block;">Resume is also attached to this email.</small>';
         }
 
         return <<<HTML
@@ -303,36 +274,15 @@ HTML;
   </div>
   <div class="email-body">
     <p style="font-size: 15px; margin-top: 0;">A candidate has applied through the <strong>Careers</strong> portal on your website.</p>
-    
+
     <table class="info-table">
-      <tr>
-        <th>Applicant Name</th>
-        <td>{$career->name}</td>
-      </tr>
-      <tr>
-        <th>Department</th>
-        <td><strong style="color: #1e3a8a;">{$career->department}</strong></td>
-      </tr>
-      <tr>
-        <th>Email Address</th>
-        <td><a href="mailto:{$career->email}" style="color: #1e3a8a; text-decoration: none;">{$career->email}</a></td>
-      </tr>
-      <tr>
-        <th>Phone Number</th>
-        <td><a href="tel:{$career->phone}" style="color: #1e3a8a; text-decoration: none;">{$career->phone}</a></td>
-      </tr>
-      <tr>
-        <th>Location</th>
-        <td>{$career->location}</td>
-      </tr>
-      <tr>
-        <th>Submitted At</th>
-        <td>{$submissionTime}</td>
-      </tr>
-      <tr>
-        <th>Candidate Resume</th>
-        <td>{$resumeDisplay}</td>
-      </tr>
+      <tr><th>Applicant Name</th><td>{$career->name}</td></tr>
+      <tr><th>Department</th><td><strong style="color: #1e3a8a;">{$career->department}</strong></td></tr>
+      <tr><th>Email Address</th><td><a href="mailto:{$career->email}" style="color: #1e3a8a; text-decoration: none;">{$career->email}</a></td></tr>
+      <tr><th>Phone Number</th><td><a href="tel:{$career->phone}" style="color: #1e3a8a; text-decoration: none;">{$career->phone}</a></td></tr>
+      <tr><th>Location</th><td>{$career->location}</td></tr>
+      <tr><th>Submitted At</th><td>{$submissionTime}</td></tr>
+      <tr><th>Candidate Resume</th><td>{$resumeDisplay}</td></tr>
     </table>
 
     <div style="margin-top: 25px;">
@@ -380,13 +330,13 @@ HTML;
   <div class="email-body">
     <p>Dear <strong>{$career->name}</strong>,</p>
     <p>Thank you for your interest in building your career with <strong>Nextus Global Services</strong>!</p>
-    
+
     <div class="highlight-card">
-      <p style="margin: 0; color: #1e40af; font-weight: 600;">✓ We have received your application for: {$career->department}</p>
+      <p style="margin: 0; color: #1e40af; font-weight: 600;">&#10003; We have received your application for: {$career->department}</p>
       <p style="margin: 6px 0 0; font-size: 14px; color: #1e3a8a;">Our Human Resources team is currently reviewing applications. If your profile matches our requirements, we will reach out to you directly for the next steps.</p>
     </div>
 
-    <p>If you have any questions or want to follow up regarding your application, you can reach out to our HR department:</p>
+    <p>If you have any questions or want to follow up, you can reach our HR department:</p>
     <ul style="padding-left: 20px; margin: 10px 0;">
       <li><strong>Email:</strong> <a href="mailto:hr@nextusglobalservices.com" style="color: #1e3a8a;">hr@nextusglobalservices.com</a></li>
       <li><strong>Phone:</strong> <a href="tel:+918956666659" style="color: #1e3a8a;">+91 895 666 6659</a></li>

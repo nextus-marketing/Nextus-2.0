@@ -112,31 +112,47 @@
 
                             <div id="careerFormAlert" class="d-none"></div>
 
-                            <form id="careerForm" action="{{ route('careers.submit') }}" method="POST" enctype="multipart/form-data" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
+                            <!-- Validation Styles -->
+                            <style>
+                                .form-control.is-invalid,
+                                .form-select.is-invalid { border-color: #dc3545 !important; background-image: none; }
+                                .form-control.is-valid,
+                                .form-select.is-valid   { border-color: #198754 !important; background-image: none; }
+                                .field-error { color: #dc3545; font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+                                .field-error::before { content: "⚠"; font-size: 12px; }
+                                .field-success { color: #198754; font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+                                .field-success::before { content: "✓"; font-weight: bold; }
+                                .form-group label .required-star { color: #dc3545; margin-left: 2px; }
+                                .file-preview { margin-top: 8px; padding: 8px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; font-size: 13px; color: #166534; display: none; align-items: center; gap: 8px; }
+                                .file-preview.show { display: flex; }
+                                .char-count { font-size: 11px; color: #888; float: right; margin-top: 3px; }
+                            </style>
+
+                            <form id="careerForm" action="{{ route('careers.submit') }}" method="POST" enctype="multipart/form-data" class="contact-form wow fadeInUp" data-wow-delay="0.2s" novalidate>
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-6 mb-4">
-                                        <label for="name">Full Name:</label>
-                                        <input type="text" name="name" class="form-control" id="name" placeholder="Enter Your Name *" required value="{{ old('name') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="name">Full Name: <span class="required-star">*</span></label>
+                                        <input type="text" name="name" class="form-control" id="name" placeholder="Enter Your Full Name" value="{{ old('name') }}" maxlength="191" autocomplete="name">
+                                        <div class="field-feedback" id="name-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label for="phone">Phone Number:</label>
-                                        <input type="tel" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required value="{{ old('phone') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="phone">Phone Number: <span class="required-star">*</span></label>
+                                        <input type="tel" name="phone" class="form-control" id="phone" placeholder="e.g. +91 9876543210" value="{{ old('phone') }}" maxlength="20" autocomplete="tel">
+                                        <div class="field-feedback" id="phone-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label for="email">Email Address:</label>
-                                        <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email Address *" required value="{{ old('email') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="email">Email Address: <span class="required-star">*</span></label>
+                                        <input type="email" name="email" class="form-control" id="email" placeholder="e.g. john@example.com" value="{{ old('email') }}" maxlength="191" autocomplete="email">
+                                        <div class="field-feedback" id="email-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label for="department">Department:</label>
-                                        <select name="department" class="form-control form-select" id="department" required>
-                                            <option value="" selected disabled>Select Department *</option>
+                                        <label for="department">Department: <span class="required-star">*</span></label>
+                                        <select name="department" class="form-control form-select" id="department">
+                                            <option value="" selected disabled>Select Department</option>
                                             <option value="Customer Support/Service" {{ old('department') == 'Customer Support/Service' ? 'selected' : '' }}>Customer Support/Service</option>
                                             <option value="Operations" {{ old('department') == 'Operations' ? 'selected' : '' }}>Operations</option>
                                             <option value="Human Resources (HR)" {{ old('department') == 'Human Resources (HR)' ? 'selected' : '' }}>Human Resources (HR)</option>
@@ -147,26 +163,34 @@
                                             <option value="Admin & Support" {{ old('department') == 'Admin & Support' ? 'selected' : '' }}>Admin &amp; Support</option>
                                             <option value="Business Strategy & Development" {{ old('department') == 'Business Strategy & Development' ? 'selected' : '' }}>Business Strategy &amp; Development</option>
                                         </select>
-                                        <div class="help-block with-errors"></div>
+                                        <div class="field-feedback" id="department-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-4">
-                                        <label for="location">Location:</label>
-                                        <input type="text" name="location" class="form-control" id="location" placeholder="Your Current / Preferred Location *" required value="{{ old('location') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="location">Location: <span class="required-star">*</span></label>
+                                        <input type="text" name="location" class="form-control" id="location" placeholder="Your Current / Preferred Location" value="{{ old('location') }}" maxlength="191">
+                                        <div class="field-feedback" id="location-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-4">
-                                        <label for="resume">Upload Resume / CV (PDF, DOC, DOCX - Max 10MB) *:</label>
-                                        <input type="file" name="resume" class="form-control" id="resume" accept=".pdf,.doc,.docx" required>
-                                        <small class="text-muted">Accepted formats: .pdf, .doc, .docx (Max file size: 10MB)</small>
-                                        <div class="help-block with-errors"></div>
+                                        <label for="resume">Upload Resume / CV: <span class="required-star">*</span></label>
+                                        <input type="file" name="resume" class="form-control" id="resume" accept=".pdf,.doc,.docx">
+                                        <small class="text-muted">Accepted: PDF, DOC, DOCX &nbsp;|&nbsp; Max size: 10 MB</small>
+                                        <div class="field-feedback" id="resume-feedback"></div>
+                                        <div class="file-preview" id="resumePreview">
+                                            <span>📄</span>
+                                            <span id="resumeFileName"></span>
+                                            <span id="resumeFileSize" style="color:#888;"></span>
+                                        </div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-5">
-                                        <label for="message">Message:</label>
-                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Tell us a little about yourself and your experience...">{{ old('message') }}</textarea>
-                                        <div class="help-block with-errors"></div>
+                                        <label for="message">Message / Cover Note: <small class="text-muted">(optional)</small></label>
+                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Tell us a little about yourself and your experience..." maxlength="2000">{{ old('message') }}</textarea>
+                                        <div class="d-flex justify-content-between align-items-start mt-1">
+                                            <div class="field-feedback" id="message-feedback"></div>
+                                            <span class="char-count" id="message-count">0 / 2000</span>
+                                        </div>
                                     </div>
 
                                     <div class="col-md-12">
@@ -216,76 +240,217 @@
     <!-- Google Map End -->
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var form = document.getElementById('careerForm');
-        var btn = document.getElementById('careerSubmitBtn');
-        var alertBox = document.getElementById('careerFormAlert');
+    document.addEventListener('DOMContentLoaded', function () {
+
+        /* ─── Helpers ─────────────────────────────────────────────── */
+        function showError(fieldId, message) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-valid'); el.classList.add('is-invalid'); }
+            if (fb) { fb.className = 'field-error'; fb.textContent = message; }
+        }
+        function showSuccess(fieldId, msg) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-invalid'); el.classList.add('is-valid'); }
+            if (fb) { fb.className = 'field-success'; fb.textContent = msg || 'Looks good!'; }
+        }
+        function clearState(fieldId) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-invalid', 'is-valid'); }
+            if (fb) { fb.className = 'field-feedback'; fb.textContent = ''; }
+        }
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+        }
+        function isValidPhone(phone) {
+            var digits = phone.replace(/\D/g, '');
+            return digits.length >= 7 && digits.length <= 15 && /^[\d\s\+\-\(\)]+$/.test(phone.trim());
+        }
+
+        /* ─── Field validators ────────────────────────────────────── */
+        function validateName() {
+            var v = (document.getElementById('name').value || '').trim();
+            if (!v)           { showError('name', 'Full name is required.'); return false; }
+            if (v.length < 2) { showError('name', 'Must be at least 2 characters.'); return false; }
+            if (v.length > 191) { showError('name', 'Name is too long.'); return false; }
+            showSuccess('name'); return true;
+        }
+        function validatePhone() {
+            var v = (document.getElementById('phone').value || '').trim();
+            if (!v)               { showError('phone', 'Phone number is required.'); return false; }
+            if (!isValidPhone(v)) { showError('phone', 'Enter a valid phone number (7–15 digits).'); return false; }
+            showSuccess('phone'); return true;
+        }
+        function validateEmail() {
+            var v = (document.getElementById('email').value || '').trim();
+            if (!v)               { showError('email', 'Email address is required.'); return false; }
+            if (!isValidEmail(v)) { showError('email', 'Please enter a valid email address.'); return false; }
+            showSuccess('email'); return true;
+        }
+        function validateDepartment() {
+            var el = document.getElementById('department');
+            var v  = el ? el.value : '';
+            if (!v) { showError('department', 'Please select a department.'); return false; }
+            showSuccess('department'); return true;
+        }
+        function validateLocation() {
+            var v = (document.getElementById('location').value || '').trim();
+            if (!v)           { showError('location', 'Location is required.'); return false; }
+            if (v.length < 2) { showError('location', 'Please enter a valid location.'); return false; }
+            showSuccess('location'); return true;
+        }
+        function validateResume() {
+            var input   = document.getElementById('resume');
+            var preview = document.getElementById('resumePreview');
+            var nameEl  = document.getElementById('resumeFileName');
+            var sizeEl  = document.getElementById('resumeFileSize');
+
+            if (!input || !input.files || !input.files.length) {
+                showError('resume', 'Please upload your resume/CV.');
+                if (preview) preview.classList.remove('show');
+                return false;
+            }
+            var file     = input.files[0];
+            var allowed  = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            var ext      = file.name.split('.').pop().toLowerCase();
+            var validExt = ['pdf', 'doc', 'docx'].indexOf(ext) !== -1;
+            var validMime = allowed.indexOf(file.type) !== -1 || file.type === '' ; /* some browsers don't set MIME for .doc */
+
+            if (!validExt) {
+                showError('resume', 'Only PDF, DOC, DOCX files are accepted.');
+                if (preview) preview.classList.remove('show');
+                return false;
+            }
+            var maxBytes = 10 * 1024 * 1024; /* 10 MB */
+            if (file.size > maxBytes) {
+                showError('resume', 'File size exceeds 10 MB limit. Please upload a smaller file.');
+                if (preview) preview.classList.remove('show');
+                return false;
+            }
+
+            /* Show file preview */
+            if (nameEl) nameEl.textContent = file.name;
+            if (sizeEl) sizeEl.textContent = '(' + (file.size / 1024).toFixed(1) + ' KB)';
+            if (preview) preview.classList.add('show');
+            showSuccess('resume', 'Resume selected: ' + file.name);
+            return true;
+        }
+        function validateMessage() {
+            var v = (document.getElementById('message').value || '').trim();
+            if (v.length > 2000) { showError('message', 'Message cannot exceed 2000 characters.'); return false; }
+            if (v.length > 0) showSuccess('message'); else clearState('message');
+            return true;
+        }
+
+        /* ─── Live / blur listeners ───────────────────────────────── */
+        var fieldMap = {
+            name: validateName, phone: validatePhone, email: validateEmail,
+            department: validateDepartment, location: validateLocation,
+            resume: validateResume, message: validateMessage
+        };
+
+        ['name','phone','email','location'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('blur',  function() { fieldMap[id](); });
+            el.addEventListener('input', function() {
+                if (el.classList.contains('is-invalid') || el.classList.contains('is-valid')) fieldMap[id]();
+            });
+        });
+
+        var dept = document.getElementById('department');
+        if (dept) dept.addEventListener('change', validateDepartment);
+
+        var resumeInput = document.getElementById('resume');
+        if (resumeInput) resumeInput.addEventListener('change', validateResume);
+
+        /* Message character counter */
+        var msgArea  = document.getElementById('message');
+        var msgCount = document.getElementById('message-count');
+        if (msgArea && msgCount) {
+            msgArea.addEventListener('input', function () {
+                var len = msgArea.value.length;
+                msgCount.textContent = len + ' / 2000';
+                msgCount.style.color = len > 1800 ? '#dc3545' : '#888';
+                validateMessage();
+            });
+        }
+
+        /* ─── Form submit ─────────────────────────────────────────── */
+        var form      = document.getElementById('careerForm');
+        var btn       = document.getElementById('careerSubmitBtn');
+        var alertBox  = document.getElementById('careerFormAlert');
         var msgSubmit = document.getElementById('msgSubmit');
 
         if (form) {
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', function (e) {
                 e.preventDefault();
+
+                /* Run all validators */
+                var valid = validateName() & validatePhone() & validateEmail() &
+                            validateDepartment() & validateLocation() &
+                            validateResume() & validateMessage();
+
+                if (!valid) {
+                    var firstErr = form.querySelector('.is-invalid');
+                    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
                 btn.disabled = true;
                 var originalBtnText = btn.innerHTML;
                 btn.innerHTML = 'Submitting Application... <i class="fa fa-spinner fa-spin"></i>';
-                if (alertBox) {
-                    alertBox.className = 'd-none';
-                    alertBox.innerHTML = '';
-                }
-
-                var formData = new FormData(form);
+                if (alertBox) { alertBox.className = 'd-none'; alertBox.innerHTML = ''; }
 
                 fetch(form.action, {
                     method: 'POST',
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'application/json'
-                    },
-                    body: formData
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                    body: new FormData(form)
                 })
-                .then(function(res) {
-                    return res.json().then(function(data) {
-                        return { ok: res.ok, status: res.status, data: data };
-                    });
+                .then(function (res) {
+                    return res.json().then(function (data) { return { ok: res.ok, data: data }; });
                 })
-                .then(function(result) {
+                .then(function (result) {
                     btn.disabled = false;
                     btn.innerHTML = originalBtnText;
 
                     if (result.ok && result.data.status === 'success') {
-                        if (result.data.redirect_url) {
-                            window.location.href = result.data.redirect_url;
-                            return;
-                        }
+                        if (result.data.redirect_url) { window.location.href = result.data.redirect_url; return; }
                         form.reset();
+                        Object.keys(fieldMap).forEach(clearState);
+                        var preview = document.getElementById('resumePreview');
+                        if (preview) preview.classList.remove('show');
+                        if (msgCount) msgCount.textContent = '0 / 2000';
                         if (alertBox) {
                             alertBox.className = 'alert alert-success alert-dismissible fade show mb-4';
                             alertBox.innerHTML = '<strong>Success!</strong> ' + result.data.message + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
-                        if (msgSubmit) {
-                            msgSubmit.className = 'h4 text-success mt-3';
-                            msgSubmit.innerText = result.data.message;
-                        }
                     } else {
+                        /* Map server errors back to fields */
+                        if (result.data && result.data.errors) {
+                            Object.keys(result.data.errors).forEach(function (key) {
+                                if (fieldMap[key]) showError(key, result.data.errors[key][0] || result.data.errors[key]);
+                            });
+                            var firstErr = form.querySelector('.is-invalid');
+                            if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
                         var errMsg = (result.data && result.data.message) ? result.data.message : 'Something went wrong. Please try again.';
                         if (alertBox) {
                             alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
                             alertBox.innerHTML = '<strong>Error!</strong> ' + errMsg + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
-                        if (msgSubmit) {
-                            msgSubmit.className = 'h4 text-danger mt-3';
-                            msgSubmit.innerText = errMsg;
-                        }
                     }
                 })
-                .catch(function(err) {
+                .catch(function () {
                     btn.disabled = false;
                     btn.innerHTML = originalBtnText;
                     if (alertBox) {
                         alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
-                        alertBox.innerHTML = '<strong>Error!</strong> Submission failed. Please try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                        alertBox.innerHTML = '<strong>Error!</strong> Network error. Please check your connection and try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                     }
                 });
             });

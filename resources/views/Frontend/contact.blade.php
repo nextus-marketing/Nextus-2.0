@@ -112,38 +112,53 @@
 
                             <div id="contactFormAlert" class="d-none"></div>
 
+                            <!-- Validation Styles -->
+                            <style>
+                                .form-control.is-invalid { border-color: #dc3545 !important; background-image: none; }
+                                .form-control.is-valid   { border-color: #198754 !important; background-image: none; }
+                                .field-error { color: #dc3545; font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+                                .field-error::before { content: "⚠"; font-size: 12px; }
+                                .field-success { color: #198754; font-size: 12px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+                                .field-success::before { content: "✓"; font-weight: bold; }
+                                .form-group label .required-star { color: #dc3545; margin-left: 2px; }
+                                .char-count { font-size: 11px; color: #888; float: right; margin-top: 3px; }
+                            </style>
+
                             <!-- Contact Form Start -->
-                            <form id="contactForm" action="{{ route('contact.submit') }}" method="POST" class="contact-form wow fadeInUp" data-wow-delay="0.2s">
+                            <form id="contactForm" action="{{ route('contact.submit') }}" method="POST" class="contact-form wow fadeInUp" data-wow-delay="0.2s" novalidate>
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-6 mb-4">
-                                        <label>First Name:</label>
-                                        <input type="text" name="fname" class="form-control" id="fname" placeholder="First Name *" required value="{{ old('fname') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="fname">First Name: <span class="required-star">*</span></label>
+                                        <input type="text" name="fname" class="form-control" id="fname" placeholder="Enter First Name" value="{{ old('fname') }}" maxlength="100" autocomplete="given-name">
+                                        <div class="field-feedback" id="fname-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label>Last Name:</label>
-                                        <input type="text" name="lname" class="form-control" id="lname" placeholder="Last Name *" required value="{{ old('lname') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="lname">Last Name: <span class="required-star">*</span></label>
+                                        <input type="text" name="lname" class="form-control" id="lname" placeholder="Enter Last Name" value="{{ old('lname') }}" maxlength="100" autocomplete="family-name">
+                                        <div class="field-feedback" id="lname-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label>Email Address:</label>
-                                        <input type="email" name="email" class="form-control" id="email" placeholder="Enter Email Address *" required value="{{ old('email') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="email">Email Address: <span class="required-star">*</span></label>
+                                        <input type="email" name="email" class="form-control" id="email" placeholder="e.g. john@example.com" value="{{ old('email') }}" maxlength="191" autocomplete="email">
+                                        <div class="field-feedback" id="email-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-6 mb-4">
-                                        <label>Phone Number:</label>
-                                        <input type="text" name="phone" class="form-control" id="phone" placeholder="Enter Phone Number *" required value="{{ old('phone') }}">
-                                        <div class="help-block with-errors"></div>
+                                        <label for="phone">Phone Number: <span class="required-star">*</span></label>
+                                        <input type="tel" name="phone" class="form-control" id="phone" placeholder="e.g. +91 9876543210" value="{{ old('phone') }}" maxlength="20" autocomplete="tel">
+                                        <div class="field-feedback" id="phone-feedback"></div>
                                     </div>
 
                                     <div class="form-group col-md-12 mb-5">
-                                        <label>Message:</label>
-                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Any Additional Message...">{{ old('message') }}</textarea>
-                                        <div class="help-block with-errors"></div>
+                                        <label for="message">Message: <small class="text-muted">(optional)</small></label>
+                                        <textarea name="message" class="form-control" id="message" rows="5" placeholder="Tell us how we can help you..." maxlength="2000">{{ old('message') }}</textarea>
+                                        <div class="d-flex justify-content-between align-items-start mt-1">
+                                            <div class="field-feedback" id="message-feedback"></div>
+                                            <span class="char-count" id="message-count">0 / 2000</span>
+                                        </div>
                                     </div>
 
                                     <div class="col-md-12">
@@ -194,76 +209,167 @@
     <!-- Google Map End -->
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var form = document.getElementById('contactForm');
-        var btn = document.getElementById('contactSubmitBtn');
+    document.addEventListener('DOMContentLoaded', function () {
+
+        /* ─── Helpers ─────────────────────────────────────────────── */
+        function showError(fieldId, message) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-valid'); el.classList.add('is-invalid'); }
+            if (fb) { fb.className = 'field-error'; fb.textContent = message; }
+        }
+        function showSuccess(fieldId) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-invalid'); el.classList.add('is-valid'); }
+            if (fb) { fb.className = 'field-success'; fb.textContent = 'Looks good!'; }
+        }
+        function clearState(fieldId) {
+            var el = document.getElementById(fieldId);
+            var fb = document.getElementById(fieldId + '-feedback');
+            if (el) { el.classList.remove('is-invalid', 'is-valid'); }
+            if (fb) { fb.className = 'field-feedback'; fb.textContent = ''; }
+        }
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+        }
+        function isValidPhone(phone) {
+            /* Allow +, spaces, digits, hyphens, parentheses — 7 to 15 digits minimum */
+            var digits = phone.replace(/\D/g, '');
+            return digits.length >= 7 && digits.length <= 15 && /^[\d\s\+\-\(\)]+$/.test(phone.trim());
+        }
+
+        /* ─── Field validators ────────────────────────────────────── */
+        function validateFname() {
+            var v = (document.getElementById('fname').value || '').trim();
+            if (!v)                    { showError('fname', 'First name is required.'); return false; }
+            if (v.length < 2)          { showError('fname', 'Must be at least 2 characters.'); return false; }
+            if (!/^[a-zA-Z\s\-']+$/.test(v)) { showError('fname', 'Only letters, spaces, hyphens allowed.'); return false; }
+            showSuccess('fname'); return true;
+        }
+        function validateLname() {
+            var v = (document.getElementById('lname').value || '').trim();
+            if (!v)                    { showError('lname', 'Last name is required.'); return false; }
+            if (v.length < 2)          { showError('lname', 'Must be at least 2 characters.'); return false; }
+            if (!/^[a-zA-Z\s\-']+$/.test(v)) { showError('lname', 'Only letters, spaces, hyphens allowed.'); return false; }
+            showSuccess('lname'); return true;
+        }
+        function validateEmail() {
+            var v = (document.getElementById('email').value || '').trim();
+            if (!v)                  { showError('email', 'Email address is required.'); return false; }
+            if (!isValidEmail(v))    { showError('email', 'Please enter a valid email address.'); return false; }
+            showSuccess('email'); return true;
+        }
+        function validatePhone() {
+            var v = (document.getElementById('phone').value || '').trim();
+            if (!v)               { showError('phone', 'Phone number is required.'); return false; }
+            if (!isValidPhone(v)) { showError('phone', 'Enter a valid phone number (7–15 digits).'); return false; }
+            showSuccess('phone'); return true;
+        }
+        function validateMessage() {
+            var v = (document.getElementById('message').value || '').trim();
+            if (v.length > 2000) { showError('message', 'Message cannot exceed 2000 characters.'); return false; }
+            if (v.length > 0) showSuccess('message'); else clearState('message');
+            return true;
+        }
+
+        /* ─── Live / blur listeners ───────────────────────────────── */
+        var fields = ['fname', 'lname', 'email', 'phone'];
+        var validators = { fname: validateFname, lname: validateLname, email: validateEmail, phone: validatePhone, message: validateMessage };
+
+        fields.forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('blur',  function() { validators[id](); });
+            el.addEventListener('input', function() {
+                if (el.classList.contains('is-invalid')) validators[id]();
+                else if (el.classList.contains('is-valid'))  validators[id]();
+            });
+        });
+
+        /* Message character counter */
+        var msgArea  = document.getElementById('message');
+        var msgCount = document.getElementById('message-count');
+        if (msgArea && msgCount) {
+            msgArea.addEventListener('input', function () {
+                var len = msgArea.value.length;
+                msgCount.textContent = len + ' / 2000';
+                msgCount.style.color = len > 1800 ? '#dc3545' : '#888';
+                validateMessage();
+            });
+        }
+
+        /* ─── Form submit ─────────────────────────────────────────── */
+        var form     = document.getElementById('contactForm');
+        var btn      = document.getElementById('contactSubmitBtn');
         var alertBox = document.getElementById('contactFormAlert');
         var msgSubmit = document.getElementById('msgSubmit');
 
         if (form) {
-            form.addEventListener('submit', function(e) {
+            form.addEventListener('submit', function (e) {
                 e.preventDefault();
+
+                /* Run all validations first */
+                var valid = validateFname() & validateLname() & validateEmail() & validatePhone() & validateMessage();
+                if (!valid) {
+                    /* Scroll to first error */
+                    var firstErr = form.querySelector('.is-invalid');
+                    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
                 btn.disabled = true;
                 var originalBtnText = btn.innerHTML;
                 btn.innerHTML = 'Sending... <i class="fa fa-spinner fa-spin"></i>';
-                if (alertBox) {
-                    alertBox.className = 'd-none';
-                    alertBox.innerHTML = '';
-                }
-
-                var formData = new FormData(form);
+                if (alertBox) { alertBox.className = 'd-none'; alertBox.innerHTML = ''; }
 
                 fetch(form.action, {
                     method: 'POST',
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'application/json'
-                    },
-                    body: formData
+                    headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                    body: new FormData(form)
                 })
-                .then(function(res) {
-                    return res.json().then(function(data) {
-                        return { ok: res.ok, status: res.status, data: data };
-                    });
+                .then(function (res) {
+                    return res.json().then(function (data) { return { ok: res.ok, data: data }; });
                 })
-                .then(function(result) {
+                .then(function (result) {
                     btn.disabled = false;
                     btn.innerHTML = originalBtnText;
 
                     if (result.ok && result.data.status === 'success') {
-                        if (result.data.redirect_url) {
-                            window.location.href = result.data.redirect_url;
-                            return;
-                        }
+                        if (result.data.redirect_url) { window.location.href = result.data.redirect_url; return; }
                         form.reset();
+                        fields.forEach(function(id){ clearState(id); });
+                        clearState('message');
+                        if (msgCount) msgCount.textContent = '0 / 2000';
                         if (alertBox) {
                             alertBox.className = 'alert alert-success alert-dismissible fade show mb-4';
                             alertBox.innerHTML = '<strong>Success!</strong> ' + result.data.message + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
-                        if (msgSubmit) {
-                            msgSubmit.className = 'h4 text-success mt-3';
-                            msgSubmit.innerText = result.data.message;
-                        }
                     } else {
+                        /* Show server validation errors inline if available */
+                        if (result.data && result.data.errors) {
+                            var map = { fname: 'fname', lname: 'lname', email: 'email', phone: 'phone', message: 'message' };
+                            Object.keys(result.data.errors).forEach(function(key) {
+                                if (map[key]) showError(map[key], result.data.errors[key][0] || result.data.errors[key]);
+                            });
+                            var firstErr = form.querySelector('.is-invalid');
+                            if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
                         var errMsg = (result.data && result.data.message) ? result.data.message : 'Something went wrong. Please try again.';
                         if (alertBox) {
                             alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
                             alertBox.innerHTML = '<strong>Error!</strong> ' + errMsg + '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
-                        if (msgSubmit) {
-                            msgSubmit.className = 'h4 text-danger mt-3';
-                            msgSubmit.innerText = errMsg;
-                        }
                     }
                 })
-                .catch(function(err) {
+                .catch(function () {
                     btn.disabled = false;
                     btn.innerHTML = originalBtnText;
                     if (alertBox) {
                         alertBox.className = 'alert alert-danger alert-dismissible fade show mb-4';
-                        alertBox.innerHTML = '<strong>Error!</strong> Submission failed. Please try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+                        alertBox.innerHTML = '<strong>Error!</strong> Network error. Please check your connection and try again.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
                     }
                 });
             });
