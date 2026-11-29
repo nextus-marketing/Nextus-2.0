@@ -405,9 +405,9 @@ class PermissionSeeder extends Seeder
             'roles' => [
                 'SuperAdmin',
             ],
-            'mobile' => '8928678948',
-            'email' => 'siddhesh@gmail.com',
-            'password' => 'sonavane@2003'
+            'mobile' => '+919821622474',
+            'email' => 'marketingteamnextus@gmail.com',
+            'password' => 'Marketing@1989$',
         ],
     ];
 

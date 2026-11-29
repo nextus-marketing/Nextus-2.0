@@ -9,7 +9,7 @@
 	<!-- Page Title -->
     <title>@yield('title')</title>
 	<!-- Favicon Icon -->
-	<link rel="shortcut icon" type="image/x-icon" href="/frontend/images/my-img/logo/favicon.png">
+	<link rel="shortcut icon" type="image/x-icon" href="/frontend/images/my-img/logo/favicon.svg">
     <!-- Google Fonts Css-->
 	<link rel="preconnect" href="https://fonts.googleapis.com/">
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
@@ -37,7 +37,7 @@
          Kept after custom.css on purpose so these rules win. -->
     <style>
     /* ---------- Header: Careers button next to the logo (mobile/tablet only) ---------- */
-    .nx-logo { width: 190px; height: 70px; object-fit: contain; }   /* desktop size (was inline) */
+    .nx-logo { width: 190px; height: 90px; object-fit: contain; }   /* desktop size (was inline) */
     .nx-mobile-career { display: none; }
 
     @media (max-width: 991.98px) {
@@ -556,7 +556,7 @@
 				<div class="container">
 					<!-- Logo Start -->
 					<a class="navbar-brand" href="/">
-                        <img class="nx-logo" src="/frontend/images/my-img/logo/main-logo.jpg" alt="Nextus Global Services Logo">
+                        <img class="nx-logo" src="/frontend/images/my-img/logo/nextus-logo.svg" alt="Nextus Global Services Logo">
                     </a>
 					<!-- Logo End -->
 
@@ -604,7 +604,7 @@
             <!-- Drawer Header -->
             <div class="nx-drawer-header">
                 <a href="/" class="nx-drawer-brand">
-                    <img src="/frontend/images/my-img/logo/main-logo.jpg" alt="Nextus Global Services Logo">
+                    <img src="/frontend/images/my-img/logo/nextus-logo.svg" alt="Nextus Global Services Logo">
                 </a>
                 <button type="button" class="nx-drawer-close" id="nxDrawerClose" aria-label="Close Navigation Menu">
                     <i class="fa-solid fa-xmark"></i>
@@ -708,7 +708,7 @@
                     <div class="about-footer-royal">
                         <!-- Footer Logo Start -->
                             <!-- <div class="footer-logo-royal">
-                                <img src="/frontend/images/footer-logo.svg" alt="">
+                                <img src="/frontend/images/my-img/logo/favicon.svg" alt="">
                             </div> -->
                         <!-- Footer Logo End -->
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use App\Models\UserOtp;
 use App\Models\User;
@@ -70,7 +71,7 @@ class LoginController extends Controller
         ]);
 
         $user = User::where('email', $request->email)->first();
-        if (!$user || !Auth::attempt($request->only('email', 'password'))) {
+        if (!$user || !Hash::check($request->password, $user->password)) {
             return back()->withErrors(['email' => 'Invalid email or password.']);
         }
 
@@ -100,8 +101,7 @@ class LoginController extends Controller
             return redirect()->route('admin.dashboard.index')->with('success', 'Login successful!');
         }
 
-        // STEP 4: New IP → require OTP
-        Auth::logout();
+        // STEP 4: New IP → require OTP (no Auth::attempt/logout session thrashing)
 
         $otp = rand(1000, 9999);
         $expiryMinutes = 5;

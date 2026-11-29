@@ -154,8 +154,8 @@
 
                                 <!-- Logo -->
                                 <div class="text-center mb-4 logo-title">
-                                    <img src="/backend/logo/dashbord-logo.png" width="180" alt="Logo" />
-                                    <h2 class="mb-2 fs-7 fw-bolder">Welcome to Premium Dashboard</h2>
+                                    <img src="/frontend/images/my-img/logo/nextus-logo.svg" width="180" alt="Logo" />
+                                    <h2 class="mb-2 fs-7 fw-bolder">Welcome to Nextus Global Services Dashboard</h2>
                                     <p class="mb-4">Your Admin Dashboard</p>
                                 </div>
 
@@ -255,13 +255,31 @@
         // OTP input auto-move logic
         const otpInputs = document.querySelectorAll('.otp-input');
         const otpHidden = document.getElementById('otp-hidden');
+        const loginForm = document.querySelector('form[action="{{ route('login.submit') }}"]');
+
+        function syncOtp() {
+            if (otpHidden) {
+                otpHidden.value = Array.from(otpInputs).map(i => i.value.trim()).join('');
+            }
+        }
 
         otpInputs.forEach((input, index) => {
             input.addEventListener('input', () => {
+                input.value = input.value.replace(/\D/g, '').slice(0, 1);
                 if (input.value.length === 1 && index < otpInputs.length - 1) {
                     otpInputs[index + 1].focus();
                 }
-                otpHidden.value = Array.from(otpInputs).map(i => i.value).join('');
+                syncOtp();
+            });
+
+            input.addEventListener('paste', (e) => {
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+                if (pasted.length >= otpInputs.length) {
+                    e.preventDefault();
+                    otpInputs.forEach((box, idx) => { box.value = pasted[idx] || ''; });
+                    syncOtp();
+                    otpInputs[otpInputs.length - 1].focus();
+                }
             });
 
             input.addEventListener('keydown', (e) => {
@@ -270,6 +288,8 @@
                 }
             });
         });
+
+        loginForm?.addEventListener('submit', syncOtp);
     </script>
 </body>
 

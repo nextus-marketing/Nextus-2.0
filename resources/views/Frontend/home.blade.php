@@ -3,49 +3,163 @@
 @section('content')
 
     <style>
-    /* Center Hero Banner Content Vertically */
+    /* ===== HERO BANNER FIX ===== */
     .hero-royal {
+        position: relative;
         display: flex !important;
-        align-items: center !important;
+        flex-direction: column !important;
         justify-content: center !important;
-        align-content: center !important;
         min-height: 100vh !important;
         height: auto !important;
-        padding-top: 140px !important;
-        padding-bottom: 70px !important;
+        /* top padding clears the fixed header (~180px) + breathing room */
+        padding: 230px 0 0 !important;
         box-sizing: border-box !important;
     }
 
+    /* Left-to-right dark overlay so text never fights with the faces */
+    .hero-royal::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg,
+            rgba(8, 14, 24, .78) 0%,
+            rgba(8, 14, 24, .55) 40%,
+            rgba(8, 14, 24, 0) 75%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Proper container: centered, with side spacing */
     .hero-royal .container {
+        position: relative;
+        z-index: 1;
         width: 100% !important;
+        max-width: 1600px !important;
+        margin: 0 auto !important;
+        padding-left: 80px !important;
+        padding-right: 80px !important;
     }
 
     .hero-royal .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
         align-items: center !important;
-        
     }
 
+    .hero-royal .row > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* Text block */
     .hero-content-royal {
-        margin-bottom: 130px;
+        margin: 0 0 70px !important;
+        text-align: left;
     }
 
+    .hero-content-royal .section-sub-title {
+        display: inline-block;
+        margin-bottom: 18px;
+    }
+
+    .hero-content-royal h1 {
+        margin-bottom: 24px;
+        font-size: clamp(40px, 5vw, 76px);
+        line-height: 1.1;
+    }
+
+    .hero-content-royal p {
+        max-width: 620px;
+        margin-bottom: 0;
+        line-height: 1.7;
+    }
+
+    /* Buttons */
+    .hero-content-btn-royal {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        margin-top: 36px;
+    }
+
+    .hero-content-btn-royal .btn-default {
+        margin: 0 !important;
+    }
+
+    /* Bottom info list: evenly spaced, wraps cleanly */
     .hero-info-list-royal {
-        margin-top: 35px;
-        padding-top: 30px;
+        margin: 0 !important;
+        padding: 30px 0 40px !important;
+        border-top: 1px solid rgba(255, 255, 255, .15);
+    }
+
+    .hero-info-list-royal ul {
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px 40px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .hero-info-list-royal ul li {
+        margin: 0 !important;
+        white-space: nowrap;
+    }
+
+    /* Tablet */
+    @media (max-width: 1199.98px) {
+        .hero-royal .container {
+            padding-left: 50px !important;
+            padding-right: 50px !important;
+        }
     }
 
     @media (max-width: 991.98px) {
         .hero-royal {
-            min-height: calc(100vh - 70px) !important;
-            padding-top: 110px !important;
-            padding-bottom: 50px !important;
+            min-height: auto !important;
+            padding-top: 150px !important;
+        }
+        .hero-royal::after {
+            background: rgba(8, 14, 24, .65);
+        }
+        .hero-royal .container {
+            padding-left: 30px !important;
+            padding-right: 30px !important;
         }
         .hero-content-royal {
-            margin-bottom: 20px;
+            margin-bottom: 45px !important;
         }
-        .hero-info-list-royal {
-            margin-top: 25px;
-            padding-top: 20px;
+        .hero-info-list-royal ul {
+            justify-content: flex-start;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 575.98px) {
+        .hero-royal {
+            padding-top: 130px !important;
+        }
+        .hero-royal .container {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        .hero-content-btn-royal {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .hero-content-btn-royal .btn-default {
+            text-align: center;
+        }
+        .hero-info-list-royal ul {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .hero-info-list-royal ul li {
+            white-space: normal;
         }
     }
     </style>
@@ -81,7 +195,6 @@
                         <ul>
                             <li>Customer-Centric Solutions</li>
                             <li>Operational Excellence</li>
-                            <li>Data-driven insights</li>
                             <li>Technology-Driven Services</li>
                             <li>Seamless Business Support</li>
                         </ul>
@@ -93,7 +206,7 @@
     </div>
     <!-- Hero Section End -->
 
-    
+
 <!-- What We Do Section Start -->
 <div class="what-we-do-royal bg-section">
     <div class="container">
@@ -179,7 +292,6 @@
 <!-- What We Do Section End -->
 
 
-    
 <!-- Our Services Section Start -->
 <div class="our-services-royal">
     <div class="container">
@@ -752,7 +864,5 @@
     .nx-cert-card:hover { transform: none; }
 }
 </style>
-
-
 
 @endsection
