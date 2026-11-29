@@ -765,14 +765,14 @@
                         <!-- Contact End -->
 
                         <!-- Certifications Start -->
-                        <div class="footer-links-royal footer-certifications-royal">
+                        <!-- <div class="footer-links-royal footer-certifications-royal">
                             <h3>Certifications</h3>
                             <div class="footer-cert-logos">
                                 <div class="cert-logo"><img src="/frontend/images/my-img/ISo.webp" alt="ISO Certified"></div>
                                 <div class="cert-logo"><img src="/frontend/images/my-img/ISO-2020.webp" alt="ISO 2020 Certified"></div>
                                 <div class="cert-logo"><img src="/frontend/images/my-img/GDPR.png" alt="GDPR Compliant"></div>
                             </div>
-                        </div>
+                        </div> -->
                         <!-- Certifications End -->
                     </div>
                     <!-- Footer Links Box End -->
