@@ -45,15 +45,12 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN'),
         ],
 
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'brevo_api' => [
-            'transport' => 'smtp',
-            'host' => 'smtp-relay.brevo.com',
-            'port' => 587,
-            'encryption' => 'tls',
-            'username' => env('MAIL_FROM_ADDRESS'),
-            'password' => env('BREVO_API_KEY'),
-            'timeout' => null,
-            'auth_mode' => null,
+            'transport' => 'brevo',
         ],
 
         'ses' => [

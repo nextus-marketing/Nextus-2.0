@@ -66,7 +66,7 @@ class BrevoMailService
             return true;
 
         } catch (\Throwable $e) {
-            Log::error("Mail sending failed to {$toEmail}: " . $e->getMessage());
+            Log::warning("Mail sending failed to {$toEmail}: " . $e->getMessage());
             return false;
         }
     }

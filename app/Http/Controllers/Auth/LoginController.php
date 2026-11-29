@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Models\UserOtp;
 use App\Models\User;
@@ -117,23 +118,35 @@ class LoginController extends Controller
         $companyName = "Premium Dashbord";
         $adminEmail = "siddhesh.sonavane024@gmail.com";
 
-        // ✅ Send OTP Email to Admin
-        Mail::html(
-            "
-            <p>Hi Admin,</p>
-            <p>A new login attempt was made by <strong>{$user->first_name}</strong> ({$user->email}).</p>
-            <p>Your One-Time Password (OTP) is: <strong>{$otp}</strong></p>
-            <p>Please use this code to complete the verification.</p>
-            <p>This OTP will expire in <strong>{$expiryMinutes} minutes</strong>.</p>
-            <p>If you didn’t request this, please ignore this email.</p>
-            <br>
-            <p>Thank you,<br>{$companyName}</p>
-            ",
-            function ($message) use ($adminEmail) {
-                $message->to($adminEmail)
+        // ✅ Send OTP Email to Admin (never crash login if mail fails)
+        try {
+            Mail::html(
+                "
+                <p>Hi Admin,</p>
+                <p>A new login attempt was made by <strong>{$user->first_name}</strong> ({$user->email}).</p>
+                <p>Your One-Time Password (OTP) is: <strong>{$otp}</strong></p>
+                <p>Please use this code to complete the verification.</p>
+                <p>This OTP will expire in <strong>{$expiryMinutes} minutes</strong>.</p>
+                <p>If you didn’t request this, please ignore this email.</p>
+                <br>
+                <p>Thank you,<br>{$companyName}</p>
+                ",
+                function ($message) use ($adminEmail) {
+                    $message->from(
+                        config('mail.from.address', 'hr@nextusglobalservices.com'),
+                        config('mail.from.name', 'Nextus Global Services')
+                    )
+                    ->to($adminEmail)
                     ->subject('Your One-Time Password (OTP) for Verification');
-            }
-        );
+                }
+            );
+        } catch (\Throwable $e) {
+            Log::warning('Login OTP email failed for user ' . $user->email . ': ' . $e->getMessage());
+
+            return back()->withErrors([
+                'email' => 'Unable to send OTP verification email right now. Please try again later or contact the administrator.',
+            ])->withInput($request->only('email'));
+        }
 
         // Save session for OTP steps
         $request->session()->put('otp_required', true);
