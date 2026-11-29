@@ -473,7 +473,7 @@
         transform: translateY(-2px);
     }
 
-    /* Footer Copyright & Legal Links (Left / Right Layout) */
+    /* Footer Copyright (copyright text only) */
     .footer-copyright-royal {
         border-top: 1px solid var(--dark-divider-color);
         padding: 30px 0;
@@ -492,34 +492,6 @@
         opacity: 0.85;
     }
 
-    .footer-legal-links {
-        display: inline-flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px 14px;
-    }
-
-    .footer-legal-links a {
-        color: var(--white-color);
-        font-size: 14px;
-        opacity: 0.8;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .footer-legal-links a:hover {
-        color: var(--accent-color);
-        opacity: 1;
-    }
-
-    .footer-legal-links .nx-legal-divider {
-        color: var(--accent-color);
-        opacity: 0.6;
-        font-size: 12px;
-        user-select: none;
-    }
-
     @media (max-width: 767.98px) {
         .footer-copyright-royal {
             flex-direction: column;
@@ -534,15 +506,6 @@
         .footer-copyright-text p {
             font-size: 13.5px;
             line-height: 1.5;
-        }
-
-        .footer-legal-links {
-            justify-content: center;
-            gap: 6px 10px;
-        }
-
-        .footer-legal-links a {
-            font-size: 13px;
         }
     }
     </style>
@@ -748,10 +711,21 @@
                                         <span class="nx-hire-badge"><span class="nx-hire-dot"></span>We're Hiring</span>
                                     </a>
                                 </li>
-                                <li><a href="/contact">Contact Us</a></li>
                             </ul>
                         </div>
                         <!-- Quick Links End -->
+
+                        <!-- Support & Legal Start -->
+                        <div class="footer-links-royal">
+                            <h3>Support &amp; Legal</h3>
+                            <ul>
+                                <li><a href="/contact">Contact Us</a></li>
+                                <li><a href="/privacy-policy">Privacy Policy</a></li>
+                                <li><a href="/terms-and-condition">Terms &amp; Conditions</a></li>
+                                <li><a href="/disclaimer">Disclaimer</a></li>
+                            </ul>
+                        </div>
+                        <!-- Support & Legal End -->
 
                         <!-- Contact Start -->
                         <div class="footer-links-royal footer-contact-list-royal">
@@ -763,36 +737,18 @@
                             </ul>
                         </div>
                         <!-- Contact End -->
-
-                        <!-- Certifications Start -->
-                        <!-- <div class="footer-links-royal footer-certifications-royal">
-                            <h3>Certifications</h3>
-                            <div class="footer-cert-logos">
-                                <div class="cert-logo"><img src="/frontend/images/my-img/ISo.webp" alt="ISO Certified"></div>
-                                <div class="cert-logo"><img src="/frontend/images/my-img/ISO-2020.webp" alt="ISO 2020 Certified"></div>
-                                <div class="cert-logo"><img src="/frontend/images/my-img/GDPR.png" alt="GDPR Compliant"></div>
-                            </div>
-                        </div> -->
-                        <!-- Certifications End -->
                     </div>
                     <!-- Footer Links Box End -->
                 </div>
 
                 <div class="col-lg-12">
-                    <!-- Footer Copyright & Legal Links Start -->
+                    <!-- Footer Copyright Start -->
                     <div class="footer-copyright-royal">
                         <div class="footer-copyright-text">
                             <p>Copyright © 2026 Nextus Global Services. All rights reserved.</p>
                         </div>
-                        <div class="footer-legal-links">
-                            <a href="/privacy-policy">Privacy Policy</a>
-                            <span class="nx-legal-divider">•</span>
-                            <a href="/terms-and-condition">Terms &amp; Conditions</a>
-                            <span class="nx-legal-divider">•</span>
-                            <a href="/disclaimer">Disclaimer</a>
-                        </div>
                     </div>
-                    <!-- Footer Copyright & Legal Links End -->
+                    <!-- Footer Copyright End -->
                 </div>
             </div>
         </div>
