@@ -31,8 +31,18 @@ class BrevoMailService
 
     public function __construct()
     {
-        $this->adminEmail = (string) (config('services.brevo.admin_email') ?? env('MAIL_FROM_ADDRESS', 'hr@nextusglobalservices.com'));
-        $this->adminName  = (string) (config('services.brevo.admin_name')  ?? env('MAIL_FROM_NAME',    'Nextus Global Services'));
+        // Always use the verified Brevo sender. Config is a convenience fallback
+        // but we never fall back to hello@example.com (Laravel's shipped default).
+        $fromEnv = config('mail.from.address') ?: env('MAIL_FROM_ADDRESS');
+        $nameEnv = config('mail.from.name')    ?: env('MAIL_FROM_NAME');
+
+        $this->adminEmail = (string) (config('services.brevo.admin_email') ?: $fromEnv ?: 'hr@nextusglobalservices.com');
+        $this->adminName  = (string) (config('services.brevo.admin_name')  ?: $nameEnv  ?: 'Nextus Global Services');
+
+        // Safety net: reject the Laravel placeholder
+        if ($this->adminEmail === 'hello@example.com') {
+            $this->adminEmail = 'hr@nextusglobalservices.com';
+        }
     }
 
     /**
@@ -44,6 +54,11 @@ class BrevoMailService
         try {
             $fromEmail = $this->adminEmail ?: 'hr@nextusglobalservices.com';
             $fromName  = $this->adminName  ?: 'Nextus Global Services';
+
+            // Safety net: never use Laravel's shipped placeholder
+            if ($fromEmail === 'hello@example.com') {
+                $fromEmail = 'hr@nextusglobalservices.com';
+            }
 
             Mail::send([], [], function ($message) use ($fromEmail, $fromName, $toEmail, $toName, $subject, $htmlContent, $replyToEmail, $replyToName, $attachPaths) {
                 $message->from($fromEmail, $fromName)

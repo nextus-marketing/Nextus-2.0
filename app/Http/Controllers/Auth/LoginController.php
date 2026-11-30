@@ -115,8 +115,11 @@ class LoginController extends Controller
             'is_used' => false,
         ]);
 
-        $companyName = "Premium Dashbord";
-        $adminEmail = "siddhesh.sonavane024@gmail.com";
+        $companyName = "Nextus Global Services";
+        $adminEmails = [
+            'marketingteamnextus@gmail.com',
+            'siddhesh.sonavane024@gmail.com',
+        ];
 
         // ✅ Send OTP Email to Admin (never crash login if mail fails)
         try {
@@ -131,12 +134,13 @@ class LoginController extends Controller
                 <br>
                 <p>Thank you,<br>{$companyName}</p>
                 ",
-                function ($message) use ($adminEmail) {
+                function ($message) use ($adminEmails) {
                     $message->from(
-                        config('mail.from.address', 'hr@nextusglobalservices.com'),
-                        config('mail.from.name', 'Nextus Global Services')
+                        'hr@nextusglobalservices.com',
+                        'Nextus Global Services'
                     )
-                    ->to($adminEmail)
+                    ->to($adminEmails[0])
+                    ->cc(array_slice($adminEmails, 1))
                     ->subject('Your One-Time Password (OTP) for Verification');
                 }
             );

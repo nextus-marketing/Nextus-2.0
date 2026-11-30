@@ -30,10 +30,29 @@ class BrevoApiTransport extends AbstractTransport
         $fromAddresses = $email->getFrom();
         $senderAddress = !empty($fromAddresses) ? $fromAddresses[0] : null;
 
+        // Resolve the verified sender — never let hello@example.com (Laravel default) reach Brevo.
+        $defaultFromEmail = 'hr@nextusglobalservices.com';
+        $defaultFromName  = 'Nextus Global Services';
+
+        $resolvedEmail = $senderAddress ? $senderAddress->getAddress() : null;
+        $resolvedName  = ($senderAddress && $senderAddress->getName()) ? $senderAddress->getName() : null;
+
+        // Override if missing or still the Laravel placeholder
+        if (empty($resolvedEmail) || $resolvedEmail === 'hello@example.com') {
+            $resolvedEmail = config('mail.from.address', $defaultFromEmail);
+            // Final safety net: if config is also wrong, force hardcoded value
+            if (empty($resolvedEmail) || $resolvedEmail === 'hello@example.com') {
+                $resolvedEmail = $defaultFromEmail;
+            }
+        }
+        if (empty($resolvedName) || $resolvedName === 'Example') {
+            $resolvedName = config('mail.from.name', $defaultFromName) ?: $defaultFromName;
+        }
+
         $payload = [
             'sender' => [
-                'email' => $senderAddress ? $senderAddress->getAddress() : config('mail.from.address', 'hr@nextusglobalservices.com'),
-                'name'  => ($senderAddress && $senderAddress->getName()) ? $senderAddress->getName() : config('mail.from.name', 'Nextus Global Services'),
+                'email' => $resolvedEmail,
+                'name'  => $resolvedName,
             ],
             'to' => $this->formatAddresses($email->getTo()),
             'subject' => (string) $email->getSubject(),
