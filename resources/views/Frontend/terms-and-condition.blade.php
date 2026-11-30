@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Terms & Conditions | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Review the Terms and Conditions governing the use of the Nextus Global Services Pvt Ltd website and our business process outsourcing services.">
+    <meta name="keywords" content="Nextus Global Services terms and conditions, website terms of use, service agreement">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/terms-and-condition">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Terms & Conditions | Nextus Global Services">
+    <meta property="og:description" content="Review the Terms and Conditions governing the use of the Nextus Global Services Pvt Ltd website and our business process outsourcing services.">
+    <meta property="og:url" content="https://nextusglobalservices.com/terms-and-condition">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="Terms & Conditions - Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Terms & Conditions | Nextus Global Services">
+    <meta name="twitter:description" content="Review the Terms and Conditions governing the use of the Nextus Global Services Pvt Ltd website and our business process outsourcing services.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
 @section('content')
 
 <!-- Page Header Section Start -->

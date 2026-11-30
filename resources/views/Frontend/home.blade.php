@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Nextus Global Services | Empowering Business Growth @endsection
+@section('meta')
+    <meta name="description" content="Nextus Global Services Pvt Ltd delivers scalable BPO, customer support, inbound & outbound calling, back-office operations, CRM management, and digital marketing solutions.">
+    <meta name="keywords" content="Nextus Global Services, BPO services India, customer support outsourcing, inbound outbound call center, back office operations, digital marketing, CRM solutions, Kalyan">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Nextus Global Services | Empowering Business Growth">
+    <meta property="og:description" content="Nextus Global Services Pvt Ltd delivers scalable BPO, customer support, inbound & outbound calling, back-office operations, CRM management, and digital marketing solutions.">
+    <meta property="og:url" content="https://nextusglobalservices.com/">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="Nextus Global Services - Empowering Business Growth">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Nextus Global Services | Empowering Business Growth">
+    <meta name="twitter:description" content="Nextus Global Services Pvt Ltd delivers scalable BPO, customer support, inbound & outbound calling, back-office operations, CRM management, and digital marketing solutions.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
 @section('content')
 
     <style>

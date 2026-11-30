@@ -1,6 +1,26 @@
 
 @extends('layouts.frontend')
 @section('title') About Us | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Learn about Nextus Global Services Pvt Ltd — our mission, ISO & GDPR-compliant standards, experienced leadership, and how we help global businesses scale efficiently.">
+    <meta name="keywords" content="About Nextus Global Services, Nextus Global Services Pvt Ltd, BPO company Kalyan, ISO certified BPO, GDPR compliant outsourcing, business process partner">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/about">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us | Nextus Global Services">
+    <meta property="og:description" content="Learn about Nextus Global Services Pvt Ltd — our mission, ISO & GDPR-compliant standards, experienced leadership, and how we help global businesses scale efficiently.">
+    <meta property="og:url" content="https://nextusglobalservices.com/about">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="About Nextus Global Services Pvt Ltd">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us | Nextus Global Services">
+    <meta name="twitter:description" content="Learn about Nextus Global Services Pvt Ltd — our mission, ISO & GDPR-compliant standards, experienced leadership, and how we help global businesses scale efficiently.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
 @section('content')
 <!-- Page Header Section Start -->
     <div class="page-header bg-section parallaxie">

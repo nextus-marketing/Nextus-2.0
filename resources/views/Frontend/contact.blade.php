@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Contact Us | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Get in touch with Nextus Global Services Pvt Ltd in Kalyan (W). Contact our team at hr@nextusglobalservices.com or +91 895 666 6659 for outsourcing and business enquiries.">
+    <meta name="keywords" content="Contact Nextus Global Services, Nextus Kalyan office, business enquiry, BPO outsourcing enquiry, hr@nextusglobalservices.com">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/contact">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact Us | Nextus Global Services">
+    <meta property="og:description" content="Get in touch with Nextus Global Services Pvt Ltd in Kalyan (W). Contact our team at hr@nextusglobalservices.com or +91 895 666 6659 for outsourcing and business enquiries.">
+    <meta property="og:url" content="https://nextusglobalservices.com/contact">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/cust-support.jpg">
+    <meta property="og:image:alt" content="Contact Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us | Nextus Global Services">
+    <meta name="twitter:description" content="Get in touch with Nextus Global Services Pvt Ltd in Kalyan (W). Contact our team at hr@nextusglobalservices.com or +91 895 666 6659 for outsourcing and business enquiries.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/cust-support.jpg">
+@endsection
 @section('content')
 <!-- Page Header Section Start -->
     <div class="page-header bg-section parallaxie">

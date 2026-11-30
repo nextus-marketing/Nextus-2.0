@@ -3,6 +3,27 @@
 
 @section('title') Disclaimer | Nextus Global Services @endsection
 
+@section('meta')
+    <meta name="description" content="Read the official Disclaimer for Nextus Global Services Pvt Ltd regarding website content, accuracy of information, external links, and liability.">
+    <meta name="keywords" content="Nextus Global Services disclaimer, legal disclaimer, website information disclaimer">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/disclaimer">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Disclaimer | Nextus Global Services">
+    <meta property="og:description" content="Read the official Disclaimer for Nextus Global Services Pvt Ltd regarding website content, accuracy of information, external links, and liability.">
+    <meta property="og:url" content="https://nextusglobalservices.com/disclaimer">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="Disclaimer - Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Disclaimer | Nextus Global Services">
+    <meta name="twitter:description" content="Read the official Disclaimer for Nextus Global Services Pvt Ltd regarding website content, accuracy of information, external links, and liability.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
+
 @section('content')
 
 <!-- Page Header Section Start -->

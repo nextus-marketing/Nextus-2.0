@@ -8,6 +8,9 @@
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 	<!-- Page Title -->
     <title>@yield('title')</title>
+	<meta name="author" content="Nextus Global Services Pvt Ltd">
+	<meta name="theme-color" content="#42bdd7">
+	@yield('meta')
 	<!-- Favicon Icon -->
 	<link rel="shortcut icon" type="image/x-icon" href="/frontend/images/my-img/logo/favicon.svg">
     <!-- Google Fonts Css-->

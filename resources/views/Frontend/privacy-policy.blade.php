@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Privacy Policy | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Read the Privacy Policy of Nextus Global Services Pvt Ltd to understand how we collect, use, protect, and manage your personal data and information.">
+    <meta name="keywords" content="Nextus Global Services privacy policy, data protection, GDPR compliance, personal information policy">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/privacy-policy">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy Policy | Nextus Global Services">
+    <meta property="og:description" content="Read the Privacy Policy of Nextus Global Services Pvt Ltd to understand how we collect, use, protect, and manage your personal data and information.">
+    <meta property="og:url" content="https://nextusglobalservices.com/privacy-policy">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="Privacy Policy - Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy | Nextus Global Services">
+    <meta name="twitter:description" content="Read the Privacy Policy of Nextus Global Services Pvt Ltd to understand how we collect, use, protect, and manage your personal data and information.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
 @section('content')
 
 <!-- Page Header Section Start -->

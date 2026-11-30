@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Careers | Join Our Team | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Explore career opportunities at Nextus Global Services Pvt Ltd. Apply online for roles in BPO, customer support, operations, IT, HR, and digital marketing in Kalyan.">
+    <meta name="keywords" content="Nextus Global Services careers, BPO jobs Kalyan, customer support jobs, hiring Nextus, apply online Nextus Global Services">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/careers">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Careers | Join Our Team | Nextus Global Services">
+    <meta property="og:description" content="Explore career opportunities at Nextus Global Services Pvt Ltd. Apply online for roles in BPO, customer support, operations, IT, HR, and digital marketing in Kalyan.">
+    <meta property="og:url" content="https://nextusglobalservices.com/careers">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+    <meta property="og:image:alt" content="Careers at Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Careers | Join Our Team | Nextus Global Services">
+    <meta name="twitter:description" content="Explore career opportunities at Nextus Global Services Pvt Ltd. Apply online for roles in BPO, customer support, operations, IT, HR, and digital marketing in Kalyan.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/business-service.jpg">
+@endsection
 @section('content')
 <!-- Page Header Section Start -->
     <div class="page-header bg-section parallaxie">

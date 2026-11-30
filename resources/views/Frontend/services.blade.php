@@ -1,5 +1,25 @@
 @extends('layouts.frontend')
 @section('title') Our Services | Nextus Global Services @endsection
+@section('meta')
+    <meta name="description" content="Explore Nextus Global Services solutions: BPO & Contact Center, Inbound & Outbound Calling, Back-Office Support, Customer Support, CRM Management, and Digital Marketing.">
+    <meta name="keywords" content="Nextus services, BPO services, customer support, inbound outbound calling, back office support, CRM management, digital marketing, web development">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nextusglobalservices.com/services">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Our Services | Nextus Global Services">
+    <meta property="og:description" content="Explore Nextus Global Services solutions: BPO & Contact Center, Inbound & Outbound Calling, Back-Office Support, Customer Support, CRM Management, and Digital Marketing.">
+    <meta property="og:url" content="https://nextusglobalservices.com/services">
+    <meta property="og:site_name" content="Nextus Global Services">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://nextusglobalservices.com/frontend/images/my-img/bpo.jpg">
+    <meta property="og:image:alt" content="Our Services at Nextus Global Services">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Our Services | Nextus Global Services">
+    <meta name="twitter:description" content="Explore Nextus Global Services solutions: BPO & Contact Center, Inbound & Outbound Calling, Back-Office Support, Customer Support, CRM Management, and Digital Marketing.">
+    <meta name="twitter:image" content="https://nextusglobalservices.com/frontend/images/my-img/bpo.jpg">
+@endsection
 @section('content')
 
 <!-- Page Header Section Start -->
