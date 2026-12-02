@@ -10,107 +10,250 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        .password-wrapper {
+        :root {
+            --navy-900: #071a2f;
+            --navy-700: #0d2f52;
+            --cyan-400: #46c4de;
+            --cyan-500: #2bb0cc;
+            --ink: #14213d;
+            --muted: #6b7686;
+            --line: #dde4ec;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* ---------- Layout ---------- */
+        .auth-shell {
+            display: grid;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 992px) {
+            .auth-shell {
+                grid-template-columns: 1.1fr 1fr;
+            }
+        }
+
+        /* ---------- Dark brand panel (logo lives here) ---------- */
+        .brand-panel {
             position: relative;
-        }
-
-        .password-wrapper input {
-            padding-right: 40px;
-        }
-
-        .toggle-password {
-            position: absolute;
-            top: 70%;
-            right: 12px;
-            transform: translateY(-50%);
-            cursor: pointer;
-            color: #999;
-            font-size: 1rem;
-            transition: color 0.2s, transform 0.2s;
-        }
-
-        .toggle-password:hover {
-            color: #0d6efd;
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        /* ---------- Professional OTP Styling ---------- */
-        .otp-wrapper {
-            position: relative;
-            padding: 40px 30px;
-            background: linear-gradient(145deg, #ffffff, #f7f9fc);
-            border-radius: 18px;
-            border: 1px solid #e4e9f2;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            text-align: center;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 28px 24px;
+            color: #fff;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(70, 196, 222, 0.28), transparent 45%),
+                radial-gradient(circle at 90% 95%, rgba(43, 176, 204, 0.18), transparent 50%),
+                linear-gradient(160deg, var(--navy-700) 0%, var(--navy-900) 100%);
         }
 
-        .otp-wrapper::before {
+        .brand-panel::after {
+            /* soft ring decoration */
             content: "";
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at center, rgba(13, 110, 253, 0.05) 0%, transparent 60%);
-            z-index: 0;
+            width: 520px;
+            height: 520px;
+            right: -220px;
+            bottom: -220px;
+            border: 70px solid rgba(70, 196, 222, 0.07);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
-        .otp-wrapper * {
+        .brand-logo img {
+            width: 190px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .brand-body {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
             position: relative;
             z-index: 1;
         }
 
+        .brand-body img {
+            width: min(420px, 80%);
+            height: auto;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.25));
+        }
+
+        .brand-body h2 {
+            margin: 32px 0 8px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .brand-body p {
+            margin: 0;
+            max-width: 360px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .brand-panel .brand-logo {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (min-width: 992px) {
+            .brand-panel {
+                padding: 40px 48px;
+            }
+
+            .brand-body {
+                display: flex;
+            }
+        }
+
+        /* ---------- Form panel ---------- */
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: #fff;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-box h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 6px;
+        }
+
+        .form-box .lead-text {
+            color: var(--muted);
+            margin: 0 0 28px;
+            font-size: 0.95rem;
+        }
+
+        .form-box .form-label {
+            font-weight: 600;
+            color: var(--ink);
+            font-size: 0.9rem;
+        }
+
+        .form-box .form-control {
+            height: 46px;
+            border-radius: 10px;
+            border: 1.5px solid var(--line);
+        }
+
+        .form-box .form-control:focus {
+            border-color: var(--cyan-500);
+            box-shadow: 0 0 0 4px rgba(43, 176, 204, 0.18);
+        }
+
+        .btn-signin {
+            height: 48px;
+            border: 0;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, var(--cyan-400), var(--cyan-500));
+            transition: filter 0.2s, transform 0.1s;
+        }
+
+        .btn-signin:hover {
+            filter: brightness(0.95);
+            color: #fff;
+        }
+
+        .btn-signin:active {
+            transform: translateY(1px);
+        }
+
+        /* Password toggle */
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .form-control {
+            padding-right: 44px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #98a2b3;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--cyan-500);
+        }
+
+        /* ---------- OTP ---------- */
         .otp-title {
             font-weight: 700;
-            font-size: 1.35rem;
-            color: #0d1b2a;
-            letter-spacing: 0.5px;
-            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
 
         .otp-subtext {
-            color: #6c757d;
-            font-size: 0.9rem;
-            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 26px;
         }
 
         .otp-input-group {
             display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .otp-input {
-            width: 58px;
-            height: 58px;
+            flex: 1;
+            min-width: 0;
+            height: 60px;
             text-align: center;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 600;
-            border: 1.5px solid #cfd5e0;
+            color: var(--ink);
+            border: 1.5px solid var(--line);
             border-radius: 12px;
             background: #fff;
-            transition: all 0.25s ease;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .otp-input:focus {
-            border-color: #0d6efd;
-            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.2);
+            border-color: var(--cyan-500);
+            box-shadow: 0 0 0 4px rgba(43, 176, 204, 0.18);
             outline: none;
-            transform: translateY(-2px);
         }
 
         .otp-footer {
-            margin-top: 15px;
+            margin-top: 18px;
             font-size: 0.9rem;
-            color: #6c757d;
+            color: var(--muted);
+            text-align: center;
         }
 
         .otp-footer a {
-            color: #0d6efd;
-            font-weight: 500;
+            color: var(--cyan-500);
+            font-weight: 600;
             text-decoration: none;
         }
 
@@ -118,120 +261,111 @@
             text-decoration: underline;
         }
 
-        /* Logo spacing */
-        .logo-title img {
-            margin-bottom: 5px;
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
         }
 
-        .logo-title h2 {
-            margin-top: 0;
+        .back-link:hover {
+            color: var(--ink);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--cyan-500);
+            outline-offset: 2px;
         }
     </style>
 </head>
 
 <body>
-    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-sidebartype="full"
-        data-sidebar-position="fixed" data-header-position="fixed">
+    <div class="auth-shell">
 
-        <div class="position-relative overflow-hidden radial-gradient min-vh-100">
-            <div class="position-relative z-index-5">
-                <div class="row">
+        <!-- LEFT: dark brand panel (white-text logo is clearly visible here) -->
+        <aside class="brand-panel">
+            <a href="{{ route('login') }}" class="brand-logo">
+                <img src="/frontend/images/my-img/logo/nextus-logo.png" alt="Nextus Global Services" />
+            </a>
 
-                    <!-- Left Image -->
-                    <div class="col-xl-7 col-xxl-8">
-                        <div class="d-none d-xl-flex align-items-center justify-content-center"
-                            style="height: calc(100vh - 80px);">
-                            <img src="/backend/dist/images/backgrounds/login-security.svg" alt=""
-                                class="img-fluid" width="500">
-                        </div>
+            <div class="brand-body">
+                <img src="/backend/dist/images/backgrounds/login-security.svg" alt="" />
+                <h2>Secure admin access</h2>
+                <p>Manage orders, inventory and customers from one place. Sign in to continue.</p>
+            </div>
+        </aside>
+
+        <!-- RIGHT: form -->
+        <main class="form-panel">
+            <div class="form-box">
+
+                <!-- Validation Errors -->
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
+                @endif
 
-                    <!-- Login / OTP Form -->
-                    <div class="col-xl-5 col-xxl-4">
-                        <div
-                            class="authentication-login min-vh-100 bg-body row justify-content-center align-items-center p-4">
-                            <div class="col-sm-8 col-md-6 col-xl-9">
+                <!-- Session Messages -->
+                @if (session('message'))
+                    <div class="alert alert-success">{{ session('message') }}</div>
+                @endif
 
-                                <!-- Logo -->
-                                <div class="text-center mb-4 logo-title">
-                                    <img src="/frontend/images/my-img/logo/nextus-logo.svg" width="180" alt="Logo" />
-                                    <h2 class="mb-2 fs-7 fw-bolder">Welcome to Nextus Global Services Dashboard</h2>
-                                    <p class="mb-4">Your Admin Dashboard</p>
-                                </div>
+                <form method="POST" action="{{ route('login.submit') }}">
+                    @csrf
 
-                                <!-- Validation Errors -->
-                                @if ($errors->any())
-                                    <div class="alert alert-danger">
-                                        <ul class="mb-0">
-                                            @foreach ($errors->all() as $error)
-                                                <li>{{ $error }}</li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                @endif
+                    @if (session('otp_required'))
+                        <!-- OTP Screen -->
+                        <div class="otp-title">Verify your identity</div>
+                        <div class="otp-subtext">Enter the 4-digit code sent to your registered email.</div>
 
-                                <!-- Session Messages -->
-                                @if (session('message'))
-                                    <div class="alert alert-success">{{ session('message') }}</div>
-                                @endif
+                        <div class="otp-input-group">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 1" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 2" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 3" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 4" />
+                        </div>
+                        <input type="hidden" name="otp" id="otp-hidden">
 
-                                <form method="POST" action="{{ route('login.submit') }}">
-                                    @csrf
+                        <button type="submit" class="btn btn-signin w-100">Validate OTP</button>
 
-                                    @if (session('otp_required'))
-                                        <!-- ✅ Modern OTP Screen -->
-                                        <div class="otp-wrapper mb-3">
-                                            <div class="otp-title">Verify Your Identity</div>
-                                            <div class="otp-subtext">Enter the 4-digit code sent to your registered
-                                                email.</div>
+                        <div class="otp-footer">
+                            Didn’t receive the code? <a href="#">Resend OTP</a>
+                        </div>
 
-                                            <div class="otp-input-group">
-                                                <input type="text" maxlength="1" class="otp-input" />
-                                                <input type="text" maxlength="1" class="otp-input" />
-                                                <input type="text" maxlength="1" class="otp-input" />
-                                                <input type="text" maxlength="1" class="otp-input" />
-                                            </div>
-                                            <input type="hidden" name="otp" id="otp-hidden">
+                        <a href="{{ route('login') }}" class="back-link">← Back to login</a>
+                    @else
+                        <!-- Login Form -->
+                        <h1>Welcome to Nextus Global Services Dashboard</h1>
+                        <p class="lead-text">Sign in to your admin dashboard.</p>
 
-                                            <!-- ✅ Same style as Sign In -->
-                                            <button type="submit" class="btn btn-primary w-100 py-2 rounded-2">
-                                                Validate OTP
-                                            </button>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-Mail</label>
+                            <input type="email" class="form-control" name="email" id="email"
+                                value="{{ old('email') }}" required autofocus>
+                        </div>
 
-                                            <div class="otp-footer">
-                                                Didn’t receive the code?
-                                                <a href="#">Resend OTP</a>
-                                            </div>
-                                        </div>
-
-                                        <a href="{{ route('login') }}" class="btn btn-link w-100 mt-2">← Back to
-                                            Login</a>
-                                    @else
-                                        <!-- Login Form -->
-                                        <div class="mb-3">
-                                            <label for="email" class="form-label">E-Mail</label>
-                                            <input type="email" class="form-control" name="email" id="email"
-                                                value="{{ old('email') }}" required autofocus>
-                                        </div>
-
-                                        <div class="mb-3 password-wrapper">
-                                            <label for="password" class="form-label">Password</label>
-                                            <input type="password" class="form-control" id="password" name="password"
-                                                placeholder="Password" required>
-                                            <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
-                                        </div>
-
-                                        <button type="submit" class="btn btn-primary w-100 py-2 rounded-2">Sign
-                                            In</button>
-                                    @endif
-                                </form>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-icon-wrap">
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Password" required>
+                                <i class="fa-solid fa-eye toggle-password" id="togglePassword"
+                                    role="button" aria-label="Show or hide password"></i>
                             </div>
                         </div>
-                    </div>
 
-                </div>
+                        <button type="submit" class="btn btn-signin w-100">Sign in</button>
+                    @endif
+                </form>
             </div>
-        </div>
+        </main>
     </div>
 
     <!-- JS -->
@@ -240,8 +374,8 @@
     <script src="/backend/dist/js/app.min.js"></script>
     <script src="/backend/dist/js/custom.js"></script>
 
-    <!-- Password Toggle -->
     <script>
+        // Password toggle
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
 

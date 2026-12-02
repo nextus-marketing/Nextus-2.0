@@ -637,7 +637,7 @@
 				<div class="container">
 					<!-- Logo Start -->
 					<a class="navbar-brand" href="/">
-                        <img class="nx-logo" src="/frontend/images/my-img/logo/nextus-logo.svg" alt="Nextus Global Services Logo">
+                        <img class="nx-logo" src="/frontend/images/my-img/logo/nextus-logo.png" alt="Nextus Global Services Logo">
                     </a>
 					<!-- Logo End -->
 
@@ -685,7 +685,7 @@
             <!-- Drawer Header -->
             <div class="nx-drawer-header">
                 <a href="/" class="nx-drawer-brand">
-                    <img src="/frontend/images/my-img/logo/nextus-logo.svg" alt="Nextus Global Services Logo">
+                    <img src="/frontend/images/my-img/logo/nextus-logo.png" alt="Nextus Global Services Logo">
                 </a>
                 <button type="button" class="nx-drawer-close" id="nxDrawerClose" aria-label="Close Navigation Menu">
                     <i class="fa-solid fa-xmark"></i>
@@ -788,9 +788,9 @@
                     <!-- About Footer Start -->
                     <div class="about-footer-royal">
                         <!-- Footer Logo Start -->
-                            <!-- <div class="footer-logo-royal">
-                                <img src="/frontend/images/my-img/logo/favicon.svg" alt="">
-                            </div> -->
+                            <div class="footer-logo-royal">
+                                <img src="/frontend/images/my-img/logo/nextus-logo.png" alt="">
+                            </div>
                         <!-- Footer Logo End -->
 
                         <!-- About Footer Content Start -->
