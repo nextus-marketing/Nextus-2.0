@@ -118,12 +118,12 @@
             min-width: 0;
         }
 
-        /* Logo scales cleanly with the screen instead of a fixed 190px */
+        /* Logo scales cleanly with the screen (SVG is ~1.19:1, so height controls readability) */
         .nx-logo {
             display: block;
-            width: clamp(120px, 38vw, 175px);
-            height: auto;
-            max-height: 80px;
+            width: auto;
+            height: clamp(82px, 18vw, 96px);
+            max-height: none;
             object-fit: contain;
         }
 
@@ -219,8 +219,9 @@
             gap: 6px;
         }
         .nx-logo {
-            width: clamp(115px, 38vw, 145px);
-            max-height: 72px;
+            width: auto;
+            height: 82px;
+            max-height: none;
         }
         .nx-mobile-career {
             padding: 6px 10px;
@@ -871,6 +872,54 @@
         </div>
     </footer>
     <!-- Main Footer End -->
+
+    <!-- Floating WhatsApp Button -->
+<a href="https://wa.me/918956666659?text=Hi"
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<style>
+    /* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        font-size: 30px;
+        bottom: 20px;
+        right: 15px;
+    }
+}
+</style>
 
     <!-- Jquery Library File -->
     <script src="/frontend/js/jquery.min.js"></script>
