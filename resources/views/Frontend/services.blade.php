@@ -291,8 +291,6 @@
                         <li class="sv-tag"><span class="sv-ic"><svg aria-hidden="true"><use href="#ic-voice"/></svg></span>Voice</li>
                         <li class="sv-tag"><span class="sv-ic"><svg aria-hidden="true"><use href="#ic-email"/></svg></span>Email</li>
                         <li class="sv-tag"><span class="sv-ic"><svg aria-hidden="true"><use href="#ic-text"/></svg></span>Text</li>
-                        <li class="sv-tag"><span class="sv-ic"><svg aria-hidden="true"><use href="#ic-video"/></svg></span>Video</li>
-                        <li class="sv-tag"><span class="sv-ic"><svg aria-hidden="true"><use href="#ic-bot"/></svg></span>Web, self-service, and bots</li>
                     </ul>
                 </div>
             </article>

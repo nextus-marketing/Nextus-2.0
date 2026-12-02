@@ -200,10 +200,10 @@
                         <!-- Section Title End -->
 
                         <!-- Hero Content Button Start -->
-                        <div class="hero-content-btn-royal wow fadeInUp" data-wow-delay="0.4s">
+                        <!-- <div class="hero-content-btn-royal wow fadeInUp" data-wow-delay="0.4s">
                             <a href="/contact" class="btn-default">Get Expert Consultation</a>
                             <a href="/services" class="btn-default btn-transparent">Explore Our Services</a>
-                        </div>
+                        </div> -->
                         <!-- Hero Content Button End -->
                     </div>
                     <!-- Hero Content End -->
@@ -295,9 +295,9 @@
                                 <i class="fa-solid fa-pen-ruler"></i>
                                 Digital Design & Marketing
                             </li>
-                            <li>
-                                <i class="fa-solid fa-truck-fast"></i>
-                                Supply Chain & Logistics
+                           <li>
+                                <i class="fa-solid fa-calculator"></i>
+                                US Accounting & Bookkeeping
                             </li>
                         </ul>
                     </div>
@@ -529,19 +529,6 @@
 
                 </div>
             </div>
-
-            <!-- Section Footer Text Start -->
-            <div class="col-lg-12">
-                <div class="section-footer-text wow fadeInUp" data-wow-delay="0.2s">
-                    <p>
-                        <span>Let's Connect</span>
-                        Let's make something great work together.
-                        <a href="/contact">Get Free Quote</a>
-                    </p>
-                </div>
-            </div>
-            <!-- Section Footer Text End -->
-
         </div>
     </div>
 </div>

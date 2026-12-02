@@ -529,7 +529,7 @@ header.main-header .header-sticky {
 	position: relative;
 	max-width: 1500px;
 	top: 0;
-	background: var(--white-color);
+	background: #000000bf;
 	border-radius: 4px;
 	margin: 0 auto;
 	z-index: 100;
@@ -583,7 +583,7 @@ header.main-header .header-sticky.active {
 	font-weight: 600;
 	line-height: 1.2em;
 	padding: 12px 10px !important;
-	color: var(--primary-color);
+	color: #ffffff;
 	background: transparent;
 	border-radius: 0px;
 	text-transform: capitalize;

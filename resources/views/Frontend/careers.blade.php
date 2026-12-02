@@ -250,7 +250,7 @@
                 <div class="col-lg-12">
                     <!-- Google Map IFrame Start -->
                     <div class="google-map-iframe">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.7723893605034!2d73.14298889999999!3d19.248749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be797af0d62892b%3A0x39baafde300fec67!2sNextus%20Global%20Services%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1795715018728!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3766.642679733917!2d73.13995577498252!3d19.254398381986867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be796847312cd93%3A0x83867968c5332285!2sSpring%20Ave%2C%20Bhoirwadi%2C%20Kalyan%2C%20Maharashtra%20421301!5e0!3m2!1sen!2sin!4v1796229069236!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>
                     <!-- Google Map IFrame End -->
                 </div>

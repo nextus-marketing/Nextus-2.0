@@ -39,21 +39,91 @@
     <!-- Careers highlight: mobile header button + footer blinking link.
          Kept after custom.css on purpose so these rules win. -->
     <style>
+    /* ---------- Sticky Header (Desktop & Mobile — never disappears on scroll) ---------- */
+    html, body {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
+    header.main-header {
+        position: fixed !important;
+        top: 20px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1050 !important;
+        transition: top 0.28s ease;
+    }
+
+    header.main-header.is-scrolled {
+        top: 0;
+    }
+
+    header.main-header .header-sticky {
+        position: relative !important;
+        transform: none !important;
+        background: rgba(10, 17, 25, 0.85) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: max-width 0.28s ease, width 0.28s ease, border-radius 0.28s ease, background 0.28s ease;
+    }
+
+    header.main-header.is-scrolled .header-sticky {
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        background: rgba(10, 17, 25, 0.94) !important;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    header.main-header.is-scrolled .navbar {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
     /* ---------- Header: Careers button next to the logo (mobile/tablet only) ---------- */
     .nx-logo { width: 190px; height: 90px; object-fit: contain; }   /* desktop size (was inline) */
     .nx-mobile-career { display: none; }
 
     @media (max-width: 991.98px) {
-        :root { --nx-toggle-space: 60px; }   /* room reserved for the hamburger button */
+        header.main-header {
+            top: 0 !important;
+        }
 
-        .navbar-brand { margin-right: 0; }
+        header.main-header .header-sticky {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+        }
 
-        /* Logo scales with the screen instead of a fixed 190px */
+        header.main-header .navbar {
+            padding: 12px 0 !important;
+        }
+
+        header.main-header .navbar > .container {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+        }
+
+        .navbar-brand {
+            margin-right: 0 !important;
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+
+        /* Logo scales cleanly with the screen instead of a fixed 190px */
         .nx-logo {
             display: block;
-            width: clamp(96px, 36vw, 170px);
+            width: clamp(120px, 38vw, 175px);
             height: auto;
-            max-height: 60px;
+            max-height: 80px;
             object-fit: contain;
         }
 
@@ -63,10 +133,11 @@
             align-items: center;
             gap: 8px;
             margin-left: auto;
-            margin-right: var(--nx-toggle-space);
-            padding: 7px 15px 7px 8px;
+            margin-right: 0;
+            flex: 0 0 auto;
+            padding: 7px 14px 7px 8px;
             font-family: var(--accent-font);
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             line-height: 1;
             color: var(--primary-color);
@@ -91,26 +162,31 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             background: var(--accent-color);
             color: var(--white-color);
             flex: 0 0 auto;
         }
-        .nx-mobile-career .nx-mc-icon svg { width: 16px; height: 16px; }
+        .nx-mobile-career .nx-mc-icon svg { width: 15px; height: 15px; }
 
         /* live "hiring" dot in the corner */
         .nx-mobile-career .nx-mc-dot {
             position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 11px;
-            height: 11px;
+            top: -4px;
+            right: -4px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: var(--accent-color);
             border: 2px solid var(--white-color);
             animation: nx-mc-pulse 1.6s ease-out infinite;
+        }
+
+        .navbar-toggle {
+            flex: 0 0 auto;
+            margin-left: 0;
         }
     }
 
@@ -120,17 +196,55 @@
         100% { box-shadow: 0 0 0 0 rgba(82,192,195,0); }
     }
 
-    /* Small phones (Galaxy Fold cover screen, iPhone SE, etc.) */
+    /* Small phones (iPhone SE, etc.) */
     @media (max-width: 400px) {
-        :root { --nx-toggle-space: 54px; }
-        .nx-mobile-career { padding: 6px 12px 6px 6px; font-size: 14px; gap: 6px; }
-        .nx-mobile-career .nx-mc-icon { width: 22px; height: 22px; }
-        .nx-mobile-career .nx-mc-icon svg { width: 14px; height: 14px; }
+        header.main-header .navbar > .container {
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            gap: 6px;
+        }
+        .nx-mobile-career { padding: 6px 11px 6px 6px; font-size: 13px; gap: 6px; }
+        .nx-mobile-career .nx-mc-icon { width: 20px; height: 20px; }
+        .nx-mobile-career .nx-mc-icon svg { width: 13px; height: 13px; }
     }
-    @media (max-width: 340px) {
-        :root { --nx-toggle-space: 50px; }
-        .nx-mobile-career { padding: 9px 12px; font-size: 13px; }
-        .nx-mobile-career .nx-mc-icon { display: none; }
+
+    /* Extra-narrow & curved mobile screens (< 360px, including 318px - 320px) */
+    @media (max-width: 359.98px) {
+        header.main-header .navbar {
+            padding: 10px 0 !important;
+        }
+        header.main-header .navbar > .container {
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+            gap: 6px;
+        }
+        .nx-logo {
+            width: clamp(115px, 38vw, 145px);
+            max-height: 72px;
+        }
+        .nx-mobile-career {
+            padding: 6px 10px;
+            font-size: 12px;
+            gap: 0;
+        }
+        .nx-mobile-career .nx-mc-icon {
+            display: none;
+        }
+        .nx-mobile-career .nx-mc-dot {
+            width: 8px;
+            height: 8px;
+            top: -3px;
+            right: -3px;
+        }
+        .slicknav_btn {
+            width: 34px !important;
+            height: 34px !important;
+        }
+        .slicknav_icon .slicknav_icon-bar {
+            width: 18px !important;
+            height: 2.5px !important;
+            margin: 3.5px auto !important;
+        }
     }
 
     /* ---------- Footer: highlighted, blinking Careers link ---------- */
@@ -280,7 +394,7 @@
         justify-content: space-between;
         padding: 16px 20px;
         border-bottom: 1px solid #edf2f7;
-        background: #ffffff;
+        background: #000000;
     }
     .nx-drawer-brand {
         display: inline-flex;
@@ -385,7 +499,7 @@
     .nx-drawer-badge {
         background: var(--accent-color);
         color: #ffffff;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
@@ -734,9 +848,9 @@
                         <div class="footer-links-royal footer-contact-list-royal">
                             <h3>Contact Information</h3>
                             <ul>
-                                <li><img src="/frontend/images/icon-mail-white.svg" alt=""><a href="mailto:hr@nextusglobalservices.com">hr@nextusglobalservices.com</a></li>
+                                <li><img src="/frontend/images/icon-mail-white.svg" alt=""><a href="mailto:hr@nextusglobalservices.com" style="text-transform: lowercase;">hr@nextusglobalservices.com</a></li>
                                 <li><img src="/frontend/images/icon-phone-white.svg" alt=""><a href="tel:+918956666659">+91 895 666 6659</a></li>
-                                <li><img src="/frontend/images/icon-location-white.svg" alt="">4th Floor, Gate no 2, Soman Sun City, Bhoirwadi, opp Skydeck Hotel, Kalyan (W) 421301.</li>
+                                <li><img src="/frontend/images/icon-location-white.svg" alt="">203, 2nd Floor, Spring Avenue, Barave Rd, opp. Medicare Hospital, near Sai Chowk, Khadakpada, Kalyan, Maharashtra 421301</li>
                             </ul>
                         </div>
                         <!-- Contact End -->
@@ -876,6 +990,19 @@
                 }
             });
         }
+
+        // Keep header docked cleanly at top when scrolled (desktop & mobile)
+        function updateStickyHeader() {
+            var header = document.querySelector('header.main-header');
+            if (!header) return;
+            if (window.scrollY > 20) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+        window.addEventListener('scroll', updateStickyHeader, { passive: true });
+        updateStickyHeader();
 
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', initMobileDrawer);
