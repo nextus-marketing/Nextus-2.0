@@ -16,7 +16,9 @@ class CareerEnquiryController extends Controller
 
     public function data(Request $request)
     {
-        $query = CareerEnquiry::where('id', '!=', 0);
+        $query = CareerEnquiry::where('id', '!=', 0)
+            ->latest('created_at')
+            ->latest('id'); // tie-breaker for rows created in the same second
 
         return DataTables::eloquent($query)
             ->editColumn('datetime', function ($career) {
@@ -59,7 +61,7 @@ class CareerEnquiryController extends Controller
 
     public function list()
     {
-        $careers = CareerEnquiry::all();
+        $careers = CareerEnquiry::latest('created_at')->latest('id')->get();
         return response()->json([
             'status' => 'success',
             'list' => $careers

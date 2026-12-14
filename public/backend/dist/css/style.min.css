@@ -47189,7 +47189,7 @@ html[dir=rtl] .welcome-bg-img {
 .brand-logo {
     min-height: 70px;
     padding: 0 24px;
-    background: #000000;
+    /* background: #000000; */
 }
 
 .unlimited-access {

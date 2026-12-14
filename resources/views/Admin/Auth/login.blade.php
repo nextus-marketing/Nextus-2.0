@@ -293,7 +293,7 @@
             <div class="brand-body">
                 <img src="/backend/dist/images/backgrounds/login-security.svg" alt="" />
                 <h2>Secure admin access</h2>
-                <p>Manage orders, inventory and customers from one place. Sign in to continue.</p>
+                <p>Manage users, roles, permissions and many more from one place. Sign in to continue.</p>
             </div>
         </aside>
 
@@ -423,7 +423,60 @@
             });
         });
 
-        loginForm?.addEventListener('submit', syncOtp);
+        // Keep CSRF token & session fresh even if user stays on login page for a long time
+        const csrfUrl = "{{ route('csrf.token') }}";
+        let isSubmittingWithFreshToken = false;
+
+        async function refreshCsrfToken() {
+            const tokenInput = loginForm?.querySelector('input[name="_token"]');
+            if (!tokenInput) return;
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3000);
+            try {
+                const res = await fetch(csrfUrl, {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller.signal
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.token) {
+                        tokenInput.value = data.token;
+                    }
+                }
+            } catch (_) {
+                // Ignore network/abort errors and proceed with existing token
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        // Refresh periodically (every 10 min) and when returning to the tab
+        setInterval(refreshCsrfToken, 10 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                refreshCsrfToken();
+            }
+        });
+        window.addEventListener('focus', refreshCsrfToken);
+
+        loginForm?.addEventListener('submit', async (e) => {
+            syncOtp();
+
+            if (isSubmittingWithFreshToken) return;
+            e.preventDefault();
+
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+
+            await refreshCsrfToken();
+
+            isSubmittingWithFreshToken = true;
+            loginForm.submit();
+        });
     </script>
 </body>
 

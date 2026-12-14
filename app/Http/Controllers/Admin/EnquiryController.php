@@ -14,7 +14,9 @@ class EnquiryController extends Controller
     }
 
     public function data(Request $request){
-        $query = Enquiry::where('id','!=',0);
+        $query = Enquiry::where('id','!=',0)
+            ->latest('created_at')
+            ->latest('id'); // tie-breaker for rows created in the same second
 
         return DataTables::eloquent($query)
             ->editColumn('datetime', function ($enquiry) {
@@ -44,12 +46,12 @@ class EnquiryController extends Controller
     }
 
     public function list(){
-		$enquiries = Enquiry::all();
+        $enquiries = Enquiry::latest('created_at')->latest('id')->get();
         return response()->json([   
             'status' => 'success',
             'list' => $enquiries
         ],200);   
-	}
+    }
 
     public function create(){
         //

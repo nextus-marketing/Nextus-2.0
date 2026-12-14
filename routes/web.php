@@ -58,6 +58,11 @@ Route::get('/career-enquiry-received', function () {
     return view('Frontend.career-enquiry-recived');
 })->name('career.received');
 
+Route::get('/csrf-token', function () {
+    return response()->json(['token' => csrf_token()])
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('csrf.token');
+
 require __DIR__ . '/auth.php';
 require __DIR__ . '/backend.php';
 require __DIR__ . '/frontend.php';
