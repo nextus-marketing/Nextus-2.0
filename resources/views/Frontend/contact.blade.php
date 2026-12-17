@@ -90,7 +90,7 @@
                                         </div>
                                         <div class="contact-info-item-content">
                                             <h3>Our Location!</h3>
-                                            <p>4th Floor, Gate no 2, Soman Sun City, Bhoirwadi, opp Skydeck Hotel, Kalyan (W) 421301.</p>
+                                            <p>203, 2nd Floor, Spring Avenue, Barave Rd, opp. Medicare Hospital, near Sai Chowk, Khadakpada, Kalyan, Maharashtra 421301</p>
                                         </div>
                                     </div>
                                     <!-- Conatct Info Item End -->

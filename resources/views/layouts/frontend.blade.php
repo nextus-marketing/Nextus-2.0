@@ -889,7 +889,7 @@
     width: 60px;
     height: 60px;
     bottom: 25px;
-    right: 25px;
+    left: 25px;
     background-color: #25D366;
     color: #fff;
     border-radius: 50%;
@@ -916,7 +916,7 @@
         height: 52px;
         font-size: 30px;
         bottom: 20px;
-        right: 15px;
+        left: 15px;
     }
 }
 </style>
