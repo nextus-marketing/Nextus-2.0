@@ -174,6 +174,7 @@
                                         <select name="department" class="form-control form-select" id="department">
                                             <option value="" selected disabled>Select Department</option>
                                             <option value="Customer Support/Service" {{ old('department') == 'Customer Support/Service' ? 'selected' : '' }}>Customer Support/Service</option>
+                                            <option value="Sales" {{ old('department') == 'Sales' ? 'selected' : '' }}>Sales</option>
                                             <option value="Operations" {{ old('department') == 'Operations' ? 'selected' : '' }}>Operations</option>
                                             <option value="Human Resources (HR)" {{ old('department') == 'Human Resources (HR)' ? 'selected' : '' }}>Human Resources (HR)</option>
                                             <option value="Digital Marketing" {{ old('department') == 'Digital Marketing' ? 'selected' : '' }}>Digital Marketing</option>
